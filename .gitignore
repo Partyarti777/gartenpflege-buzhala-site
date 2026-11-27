@@ -34,6 +34,18 @@ skills-lock.json
 # Screenshots (Dev-Artefakte)
 .screenshots/
 
+# NICHT oeffentlich deployen: alte Archiv-Version (enthaelt veraltete
+# Rechtsseiten) + interne Audit-/Doku-Dateien. Bleiben lokal erhalten,
+# werden aber nicht mehr ins Deployment uebernommen.
+/v2-archiv_2026-07-02/
+/docs/
+/audit-*.md
+/audit-*.html
+/audit-*.jpeg
+/GEO-AUDIT-*.md
+/meta-tags-*.md
+/meta-tags-*.html
+
 # Wrangler-TOML enthaelt Secrets (RESEND_API_KEY etc.) — nicht committen
 workers/contact/wrangler.toml
 workers/reviews/wrangler.toml

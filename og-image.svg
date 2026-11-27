@@ -54,10 +54,10 @@
 
   <!-- Trust strip -->
   <g transform="translate(80,510)">
-    <!-- 23+ years -->
+    <!-- 25+ years -->
     <g transform="translate(0,0)">
       <rect width="220" height="60" rx="12" fill="#ffffff" stroke="#e2e8e3" stroke-width="2"/>
-      <text x="20" y="40" font-family="Poppins, sans-serif" font-weight="700" font-size="24" fill="#0b1f17">23+ Jahre Erfahrung</text>
+      <text x="20" y="40" font-family="Poppins, sans-serif" font-weight="700" font-size="24" fill="#0b1f17">25+ Jahre Erfahrung</text>
     </g>
     <!-- 4.8 stars -->
     <g transform="translate(240,0)">

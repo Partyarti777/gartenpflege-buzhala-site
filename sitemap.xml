@@ -1,7 +1,7 @@
 # ============================================================
 # sitemap.xml · Gartenpflege Buzhala
 # Live-Domain: gartenpflegeservicebuzhala.de
-# Generated: 2026-06-19
+# Generated: 2026-11-27
 # ============================================================
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -9,28 +9,28 @@
 
   <url>
     <loc>https://www.gartenpflegeservicebuzhala.de/</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://www.gartenpflegeservicebuzhala.de/impressum.html</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
     <loc>https://www.gartenpflegeservicebuzhala.de/datenschutz.html</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
     <loc>https://www.gartenpflegeservicebuzhala.de/cookies.html</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

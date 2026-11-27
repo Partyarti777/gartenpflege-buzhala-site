@@ -7,3 +7,7 @@
 
 # Soft-404 Fix: nicht existierende URLs auf die gestaltete 404-Seite
 /* /404.html 404
+
+# Alte Archiv-Version (veraltete Rechtsseiten) darf nicht erreichbar sein
+/v2-archiv_2026-07-02/* / 301
+
