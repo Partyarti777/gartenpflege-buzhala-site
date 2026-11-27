@@ -65,6 +65,17 @@ export default {
    POST /count
    ============================================================ */
 async function handleCount(request, env, ctx, origin) {
+  // Nur Requests von der eigenen Website zaehlen. Browser senden bei
+  // POST (fetch/sendBeacon) immer einen Origin-Header — damit sind
+  // direkte Aufrufe von fremden Servern ausgeschlossen und die
+  // Zaehler nicht manipulierbar.
+  if (!matchesAllowedOrigin(origin, env.ALLOWED_ORIGIN)) {
+    return new Response('Origin not allowed', {
+      status: 403,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
 
   // Rate limit
@@ -324,6 +335,12 @@ const DASHBOARD_CSS = `
    Helpers
    ============================================================ */
 function checkToken(provided, expected) {
+  if (!provided || !expected) return false;
+  // Secrets werden per stdin gesetzt und koennen einen fuehrenden/trailing
+  // Whitespace enthalten -> beide Seiten normalisieren, sonst schlaegt der
+  // Laengenvergleich fehl und jedes Dashboard liefert 401.
+  provided = String(provided).trim();
+  expected = String(expected).trim();
   if (!provided || !expected) return false;
   if (provided.length !== expected.length) return false;
   // Constant-time compare
