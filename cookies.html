@@ -15,7 +15,7 @@
 <link rel="preload" href="/fonts/pxiByp8kv8JHgFVrLCz7Z11lFc-K.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="brand.css?v=19">
-<link rel="stylesheet" href="main.css?v=19">
+<link rel="stylesheet" href="main.css?v=20">
 <link rel="stylesheet" href="assets/css/ext-2click.css?v=1">
 </head>
 <body>
@@ -47,11 +47,11 @@
           <input type="checkbox" id="cookie-statistics-inline" />
           <span class="slider"></span>
         </label>
-        <div class="cat-meta"><strong>Statistik</strong> <span>Anonymisiert</span></div>
-        <p>Hilft uns zu verstehen, wie Besucher mit der Website interagieren — durch anonyme Erfassung von Seitenaufrufen (Cloudflare Web Analytics) und Klicks auf die drei mobilen Kontakt-Buttons (Festnetz, Mobil, WhatsApp). Beide ohne Cookies, ohne LocalStorage, ohne Drittstaaten-Transfer. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <div class="cat-meta"><strong>Statistik</strong> <span>anonymisiert, nur mit Einwilligung</span></div>
+        <p>Hilft uns zu verstehen, wie Besucher mit der Website interagieren — durch anonyme Erfassung von Seitenaufrufen (Cloudflare Web Analytics) und Klicks auf die drei mobilen Kontakt-Buttons (Festnetz, Mobil, WhatsApp). Beide Dienste werden <strong>erst nach Ihrer Einwilligung</strong> geladen, kommen ohne Cookies und ohne Nutzerprofile aus und speichern keine IP-Adressen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </div>
       <div class="cookie-settings-actions">
-        <button type="button" class="btn btn-ghost" id="cookieInlineReject">Ablehnen</button>
+        <button type="button" class="btn btn-secondary-outline" id="cookieInlineReject">Ablehnen</button>
         <button type="button" class="btn btn-primary" id="cookieInlineSave">Auswahl speichern</button>
         <button type="button" class="btn btn-secondary-outline" id="cookieInlineAll">Alle akzeptieren</button>
       </div>
@@ -60,40 +60,7 @@
   </div>
 </section>
 
-<script>
-(function(){
-  'use strict';
-  var KEY = 'buzhala_cookie_consent_v1';
-  var banner = document.getElementById('cookie-banner');
-  var statBox = document.getElementById('cookie-statistics-inline');
-  function readConsent(){
-    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); }
-    catch(e){ return null; }
-  }
-  function writeConsent(statistics, statusText){
-    var obj = { necessary: true, statistics: !!statistics, ts: Date.now() };
-    try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch(e){}
-    if (banner) { banner.hidden = true; document.body.classList.remove('has-cookie-banner'); }
-    var s = document.getElementById('cookieInlineStatus');
-    if (s) { s.textContent = statusText || 'Einstellungen gespeichert.'; s.classList.add('ok'); }
-  }
-  var existing = readConsent();
-  if (statBox && existing && typeof existing.statistics === 'boolean') {
-    statBox.checked = existing.statistics;
-  }
-  document.getElementById('cookieInlineReject')?.addEventListener('click', function(){
-    if (statBox) statBox.checked = false;
-    writeConsent(false, 'Sie haben Statistik abgelehnt — Notwendig bleibt aktiv.');
-  });
-  document.getElementById('cookieInlineSave')?.addEventListener('click', function(){
-    writeConsent(!(statBox && !statBox.checked), 'Ihre Auswahl wurde gespeichert.');
-  });
-  document.getElementById('cookieInlineAll')?.addEventListener('click', function(){
-    if (statBox) statBox.checked = true;
-    writeConsent(true, 'Alle Cookies akzeptiert. Danke!');
-  });
-})();
-</script>
+<script src="assets/js/cookie-settings-page.js?v=1" defer></script>
 
 <main class="subpage-body">
   <div class="wrap">
@@ -141,8 +108,9 @@
       <span class="cat-meta">Statistik (nur mit Einwilligung)</span>
       <h2>Was bedeutet „Statistik"?</h2>
       <p>Diese Website nutzt zur Reichweitenmessung <strong>Cloudflare Web Analytics</strong> (Anbieter: Cloudflare Inc., USA, DPF-zertifiziert). Cloudflare Web Analytics ist <strong>privacy-first</strong>: Es werden <strong>keine Cookies</strong> gesetzt, <strong>keine IP-Adressen gespeichert</strong> und <strong>keine Nutzerprofile</strong> erstellt. Die Erhebung erfolgt stichprobenartig und rein aggregiert.</p>
-      <p>Cloudflare Web Analytics ist <strong>kein Opt-in-Dienst</strong>: Da keine Cookies und keine personenbezogenen Daten verarbeitet werden, ist nach DSGVO keine ausdrückliche Einwilligung erforderlich. Die Anzeige der Kategorie „Statistik" hier dient ausschließlich der Transparenz.</p>
-      <p><strong>Hinweis zum Cookie-Banner:</strong> Der „Statistik"-Toggle im Cookie-Banner hat <strong>keine technische Auswirkung</strong> auf Cloudflare Web Analytics — dieser Dienst arbeitet unabhängig vom Banner. Der Toggle bleibt im Banner erhalten, falls wir künftig weitere Statistik-Tools einsetzen, die eine Einwilligung erfordern.</p>
+      <p><strong>Einwilligung vor der Aktivierung:</strong> Beide Messdienste der Kategorie „Statistik" — die Seitenaufruf-Statistik (Cloudflare Web Analytics) und die anonyme Klick-Zählung der Kontakt-Buttons — werden <strong>erst geladen, wenn Sie dieser Kategorie zugestimmt haben</strong>. Vorher stellt Ihr Browser keinerlei Verbindung zu den Messdiensten her. Die Einwilligung ist freiwillig; ohne sie bleibt die Website vollständig nutzbar, lediglich ohne Reichweitenmessung.</p>
+      <p><strong>Widerruf:</strong> Sie können die Kategorie „Statistik" jederzeit über die Schaltfläche oben oder über den Link „Cookie-Einstellungen" im Footer deaktivieren. Die Messung wird dann sofort beendet und die Seite einmal neu geladen, damit das bereits geladene Messskript vollständig entfernt wird. Anschließend wird kein Messdienst mehr nachgeladen.</p>
+      <p><strong>Nachweis der Einwilligung:</strong> Ihre Auswahl wird lokal in Ihrem Browser gespeichert (LocalStorage-Schlüssel <code>buzhala_cookie_consent_v1</code>) — mit freigegebenen Kategorien, Version der Einwilligungs-Erklärung und Zeitstempel. Dieser Eintrag wird nicht an einen Server übertragen und dient als Nachweis nach Art. 7 Abs. 1 DSGVO.</p>
     </section>
 
     <section class="cookie-category">
@@ -202,11 +170,11 @@
 
 <div id="site-footer-mount"></div>
 
-<script src="assets/js/partials.js?v=2" defer></script>
-<script src="assets/js/click-stats.js?v=4" defer></script>
+<script src="assets/js/partials.js?v=3" defer></script>
+<script src="assets/js/click-stats.js?v=5" defer></script>
 <script src="assets/js/mobile-menu.js?v=1" defer></script>
 
 <script src="assets/js/ext-2click.js?v=1" defer></script>
-<script src="assets/js/cookie-banner.js?v=3" defer></script>
+<script src="assets/js/cookie-banner.js?v=4" defer></script>
 </body>
 </html>

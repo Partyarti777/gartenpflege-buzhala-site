@@ -1,0 +1,73 @@
+/* ============================================================
+   Gartenpflege Buzhala · Cookie-Einstellungen (Seite cookies.html)
+   ------------------------------------------------------------
+   Läuft NACH cookie-banner.js (beide defer → Reihenfolge erhalten).
+   Nutzt die öffentliche API window.BuzhalaConsent, damit der Consent-
+   Store nur an einer Stelle gepflegt wird und der Messdienst
+   (Cloudflare Beacon + Klick-Statistik) bei jeder Änderung korrekt
+   aktiviert bzw. deaktiviert wird.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function ready(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn);
+    } else {
+      fn();
+    }
+  }
+
+  ready(function () {
+    var statBox = document.getElementById('cookie-statistics-inline');
+    var statusEl = document.getElementById('cookieInlineStatus');
+    var api = window.BuzhalaConsent;
+
+    function setStatus(text, ok) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.classList.toggle('ok', ok !== false);
+    }
+
+    function syncCheckbox() {
+      if (!statBox || !api) return;
+      var c = api.get();
+      statBox.checked = !!(c && c.statistics);
+    }
+
+    if (!api) {
+      setStatus('Cookie-Verwaltung konnte nicht initialisiert werden. Bitte Seite neu laden.', false);
+      return;
+    }
+
+    syncCheckbox();
+
+    var rejectBtn = document.getElementById('cookieInlineReject');
+    var saveBtn = document.getElementById('cookieInlineSave');
+    var allBtn = document.getElementById('cookieInlineAll');
+
+    if (rejectBtn) {
+      rejectBtn.addEventListener('click', function () {
+        api.set(false);
+        syncCheckbox();
+        setStatus('Sie haben die Statistik abgelehnt — „Notwendig" bleibt aktiv. Die Messung ist beendet.');
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function () {
+        api.set(!!(statBox && statBox.checked));
+        syncCheckbox();
+        setStatus('Ihre Auswahl wurde gespeichert.');
+      });
+    }
+
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        api.set(true);
+        syncCheckbox();
+        setStatus('Alle Kategorien akzeptiert. Danke!');
+      });
+    }
+  });
+})();

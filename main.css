@@ -280,6 +280,44 @@ body.has-cookie-banner { padding-bottom: 200px; }
   color: var(--ink);
   background: rgba(11,31,23,.04);
 }
+/* TTDSG §25: "Ablehnen" und "Alle akzeptieren" müssen gleichwertig sein —
+   gleiche Größe, gleiche Schriftstärke, kein visuelles Downranking des
+   Ablehnen-Buttons (kein Textlink, kein transparenter Hintergrund). */
+.cookie-actions .cookie-btn-reject {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(11,31,23,.32);
+  font-weight: 600;
+}
+.cookie-actions .cookie-btn-reject:hover {
+  background: rgba(11,31,23,.06);
+  border-color: rgba(11,31,23,.45);
+  transform: translateY(-1px);
+}
+.cookie-actions-secondary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.cookie-link-btn {
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font: inherit;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cookie-link-btn:hover { color: var(--primary); }
+.cookie-link-btn:focus-visible {
+  outline: 3px solid rgba(63,191,181,.45);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 .cookie-info-btn {
   background: none; border: 1px solid rgba(11,31,23,.18); color: #0e2018;
   width: 24px; height: 24px; border-radius: 50%;
@@ -296,6 +334,7 @@ body.has-cookie-banner { padding-bottom: 200px; }
   .cookie-actions { width: 100%; gap: 6px; }
   .cookie-actions .btn { flex: 1 1 0; padding: 11px 12px; font-size: 0.85rem; }
   .cookie-actions .btn-ghost { padding-left: 8px; padding-right: 8px; }
+  .cookie-actions-secondary { width: 100%; justify-content: center; }
   body.has-cookie-banner { padding-bottom: 280px; }
 }
 
