@@ -1,0 +1,10 @@
+name = "buzhala-apex-redirect"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# Route auf die Apex-Domain: faengt alle HTTP-Anfragen an
+# gartenpflegeservicebuzhala.de ab und leitet sie per 301 auf www um.
+# (E-Mail-Routing/MX laeuft ueber eigene Subdomains und ist nicht betroffen.)
+routes = [
+  { pattern = "gartenpflegeservicebuzhala.de/*", zone_name = "gartenpflegeservicebuzhala.de" }
+]

@@ -65,6 +65,7 @@
 - [Impressum](https://www.gartenpflegeservicebuzhala.de/impressum)
 - [Datenschutzerklärung](https://www.gartenpflegeservicebuzhala.de/datenschutz)
 - [Cookie-Erklärung](https://www.gartenpflegeservicebuzhala.de/cookies)
+- [Widerrufsbelehrung](https://www.gartenpflegeservicebuzhala.de/widerruf)
 
 ## Strukturierte Daten (Schema.org)
 - @type: LandscapingBusiness

@@ -161,7 +161,7 @@
     --star: #f0c85a;
     --star-deep: #f0c85a;
     --verified: #8fe6d6;
-    --wa: #1f9c4d;
+    --wa: #0d6b34;        /*  6.7:1 mit weisser Schrift (statt #1f9c4d: 3,55:1) */
     --teal-deep: #2c7556;
     --focus: #9ff0d8;
     --link-hover: #bdf7ea;
