@@ -414,6 +414,26 @@
   .hero-meta-item .lbl { font-size: 0.85rem; color: var(--ink-soft); }
   .stars { color: var(--accent); letter-spacing: 0.02em; }
 
+  /* ===== Bewertungssterne mit Teilfuellung (4,9 von 5) =====
+     Alle fuenf Sterne tragen dieselbe Kontur (Text-Outline). Darueber
+     liegt eine Fuell-Ebene, die per background-clip:text nur bis 94%
+     der Zeilenbreite gefuellt wird: 4 volle Sterne + 90% des letzten
+     (4,9 von 5). Die Kontur der fuenf bleibt dadurch einheitlich. */
+  .stars-partial .stars-row { position: relative; display: inline-block; }
+  .stars-partial .stars-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--stars-empty, rgba(251,250,246,.65));
+  }
+  .stars-partial .stars-fill {
+    position: absolute; left: 0; top: 0;
+    /* 97,4% der Zeilenbreite = 4 volle Sterne + 90% des 5. Sterns
+       (4,9 von 5). Glyphenmasse im Browser vermessen. */
+    background: linear-gradient(90deg, var(--stars-fill, #fbfaf6) 0 97.4%, rgba(251,250,246,0) 97.4% 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .hero.hero-with-video .stars { --stars-fill: #fbfaf6; --stars-empty: rgba(251,250,246,.65); }
+
   /* Stylized garden illustrations (pure CSS) */
   .hv-1 {
     top: 0; left: 0; width: 62%; height: 52%;
@@ -1861,7 +1881,7 @@
             <span class="lbl">Jahre Erfahrung</span>
           </div>
           <div class="hero-meta-item">
-            <span class="num stars">★★★★★</span>
+            <span class="num stars stars-partial" role="img" aria-label="Bewertung: 4,9 von 5 Sternen"><span class="stars-row"><span class="stars-outline" aria-hidden="true">★★★★★</span><span class="stars-fill" aria-hidden="true">★★★★★</span></span></span>
             <span class="lbl">4,8 ★ Google · 5,0 ★ Cylex — echte Bewertungen</span>
           </div>
           <div class="hero-meta-item">
