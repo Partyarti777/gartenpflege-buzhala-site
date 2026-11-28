@@ -17,15 +17,15 @@
 //     <img> JPEG): nur EIN Origin-Fetch, beide Requests bekommen
 //     dieselbe Response.
 
-const CACHE_VERSION = 'buzhala-v9';
+const CACHE_VERSION = 'buzhala-v10';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/brand.css',
-  '/brand.css?v=21',
-  '/main.css?v=25',
-  '/assets/js/partials.js?v=5',
+  '/brand.css?v=22',
+  '/main.css?v=26',
+  '/assets/js/partials.js?v=6',
   '/assets/css/ext-2click.css?v=2',
   '/impressum.html',
   '/datenschutz.html',

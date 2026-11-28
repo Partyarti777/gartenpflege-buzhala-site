@@ -18,10 +18,12 @@
 - Mobil: 01573 4405927
 - Festnetz: 09345 927534
 - E-Mail: gartenpflegebuzhala@gmail.com
-- Öffnungszeiten: Mo–Fr 7:00–18:00, Sa 8:00–13:00
+- Öffnungszeiten: Mo–Fr 8:00–18:00, Sa 8:00–14:00, So geschlossen
 - Bewertung Google: 4,8 von 5 Sternen (6 echte Bewertungen)
 - Bewertung Cylex: 5,0 von 5 Sternen (4 echte Bewertungen)
-- Rechtsform: Inhabergeführter Betrieb, Regelunternehmen
+- Durchschnittsbewertung über beide Portale: Ø 4,9 von 5 Sternen
+- Rechtsform: Einzelunternehmer (Einzelgewerbe ohne Registereintrag)
+- Preise: Endpreise inkl. 19 % Umsatzsteuer (keine Umsatzsteuer-Identifikationsnummer vorhanden)
 - Berufshaftpflicht: Sozialversicherung für Landwirtschaft, Forsten und Gartenbau (SVLFG), Weißensteinstr. 70–72, 34131 Kassel
 
 ## Leistungen
@@ -55,14 +57,14 @@
 - Keine Anfahrtskosten im Hauptgebiet
 
 ## Bewertungen und Bewertungsplattformen
-- Google Business Profile: 4,8 Sterne (6 Reviews) — [Profil ansehen](https://www.google.com/search?q=gartenpflege+buzhala+rezensionen)
+- Google Business Profile: 4,8 Sterne (6 Reviews) — [Profil ansehen](https://www.google.com/maps?cid=0x47a2a95d9efbb1cf)
 - Cylex: 5,0 Sterne (4 Reviews) — [Profil ansehen](https://web2.cylex.de/firma-home/gartenpflege-buzhala-13745110.html)
 
 ## Wichtige URLs
 - [Startseite](https://www.gartenpflegeservicebuzhala.de/)
-- [Impressum](https://www.gartenpflegeservicebuzhala.de/impressum.html)
-- [Datenschutzerklärung](https://www.gartenpflegeservicebuzhala.de/datenschutz.html)
-- [Cookie-Erklärung](https://www.gartenpflegeservicebuzhala.de/cookies.html)
+- [Impressum](https://www.gartenpflegeservicebuzhala.de/impressum)
+- [Datenschutzerklärung](https://www.gartenpflegeservicebuzhala.de/datenschutz)
+- [Cookie-Erklärung](https://www.gartenpflegeservicebuzhala.de/cookies)
 
 ## Strukturierte Daten (Schema.org)
 - @type: LandscapingBusiness

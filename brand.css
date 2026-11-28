@@ -303,6 +303,15 @@ p { margin: 0 0 1em; }
   color: var(--ink-soft); line-height: 1.7;
 }
 .legal-section ul, .legal-section ol { padding-left: 22px; margin: 0 0 16px; }
+
+/* Eingabelinien im Widerrufsformular: als CSS-Linie statt Unterstrich-Flut.
+   60 Unterstriche waren 398 px breit und erzwangen auf 390-px-Displays
+   einen horizontalen Scroll (Dokumentbreite 451 px). */
+.legal-section .fill-line {
+  height: 30px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--line, rgba(11,31,23,.18));
+}
 .legal-section li { margin-bottom: 6px; }
 
 .legal-card {

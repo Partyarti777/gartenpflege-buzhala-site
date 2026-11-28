@@ -2,13 +2,14 @@
  * buzhala-contact — Cloudflare Worker
  * ------------------------------------
  * Nimmt Kontaktformular-Submissions entgegen und schickt Mails
- * an gartenpflegebuzhala@gmail.com via MailChannels.
+ * an gartenpflegebuzhala@gmail.com via Resend (api.resend.com).
  *
- * - POST /api/contact mit form-encoded body
- * - CORS nur für eigene Domains
- * - Server-side Validation
- * - Honeypot gegen Bots
- * - Rate-Limit per IP (KV, 5/hour)
+ * - POST / (multipart/form-data oder urlencoded)
+ * - CORS nur für eigene Domains (ALLOWED_ORIGIN)
+ * - Server-side Validation inkl. serverseitiger Einwilligungsprüfung
+ *   (Feld "consent-datenschutz" ist Pflicht)
+ * - Honeypot gegen Bots (Feld "website")
+ * - Kein IP-Rate-Limit (kein KV-Binding) — siehe Datenschutzerklärung
  * - HTML-escape für Mail-Body
  */
 

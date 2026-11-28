@@ -14,9 +14,9 @@
 <!-- ===== Font-Preload für Above-the-Fold (Poppins 700 + Inter 400) ===== -->
 <link rel="preload" href="/fonts/pxiByp8kv8JHgFVrLCz7Z11lFc-K.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="brand.css?v=21">
-<link rel="stylesheet" href="main.css?v=25">
+<link rel="stylesheet" href="main.css?v=26">
 <link rel="stylesheet" href="assets/css/ext-2click.css?v=2">
+<link rel="stylesheet" href="brand.css?v=22">
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -49,7 +49,7 @@
           <span class="slider"></span>
         </label>
         <div class="cat-meta"><strong>Statistik</strong> <span>anonymisiert, nur mit Einwilligung</span></div>
-        <p>Hilft uns zu verstehen, wie Besucher mit der Website interagieren — durch anonyme Erfassung von Seitenaufrufen (Cloudflare Web Analytics) und Klicks auf die drei mobilen Kontakt-Buttons (Festnetz, Mobil, WhatsApp). Beide Dienste werden <strong>erst nach Ihrer Einwilligung</strong> geladen, kommen ohne Cookies und ohne Nutzerprofile aus und speichern keine IP-Adressen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <p>Hilft uns zu verstehen, wie Besucher mit der Website interagieren — durch anonyme Erfassung von Seitenaufrufen auf der Startseite (Cloudflare Web Analytics) und Klicks auf die drei mobilen Kontakt-Buttons (Festnetz, Mobil, WhatsApp). Beide Dienste werden <strong>erst nach Ihrer Einwilligung</strong> geladen, kommen ohne Cookies und ohne Nutzerprofile aus und speichern keine IP-Adressen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </div>
       <div class="cookie-settings-actions">
         <button type="button" class="btn btn-secondary-outline" id="cookieInlineReject">Ablehnen</button>
@@ -76,7 +76,7 @@
         <strong>Anbieter:</strong> Cloudflare Inc., 101 Townsend St, San Francisco, CA 94107 USA<br>
         <strong>Cookie-Namen und Speicherdauer:</strong>
         <ul>
-          <li><code>cfruid</code> — Speicherdauer: Session (technisch erforderlich für Load-Balancing)</li>
+          <li><code>cfruid</code> — kann gesetzt werden (Session), technisch erforderlich für Load-Balancing. Bei normalen Seitenaufrufen aus Deutschland wird derzeit kein Cookie gesetzt.</li>
         </ul>
         <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cookie-Richtlinie</a> ·
         <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Datenschutzerklärung</a>
@@ -106,7 +106,7 @@
     <section class="cookie-category">
       <span class="cat-meta">Statistik (nur mit Einwilligung)</span>
       <h2>Was bedeutet „Statistik"?</h2>
-      <p>Diese Website nutzt zur Reichweitenmessung <strong>Cloudflare Web Analytics</strong> (Anbieter: Cloudflare Inc., USA, DPF-zertifiziert). Cloudflare Web Analytics ist <strong>privacy-first</strong>: Es werden <strong>keine Cookies</strong> gesetzt, <strong>keine IP-Adressen gespeichert</strong> und <strong>keine Nutzerprofile</strong> erstellt. Die Erhebung erfolgt stichprobenartig und rein aggregiert.</p>
+      <p>Diese Website nutzt zur Reichweitenmessung <strong>Cloudflare Web Analytics</strong> (Anbieter: Cloudflare Inc., USA, DPF-zertifiziert). Cloudflare Web Analytics ist <strong>privacy-first</strong>: Es werden <strong>keine Cookies</strong> gesetzt, <strong>keine IP-Adressen gespeichert</strong> und <strong>keine Nutzerprofile</strong> erstellt. Die Erhebung erfolgt stichprobenartig und rein aggregiert. Die Messung wird nur auf der Startseite durchgeführt — auf den Unterseiten (Impressum, Datenschutz, Cookie-Richtlinie, Widerruf) findet keine Reichweitenmessung statt.</p>
       <p><strong>Einwilligung vor der Aktivierung:</strong> Beide Messdienste der Kategorie „Statistik" — die Seitenaufruf-Statistik (Cloudflare Web Analytics) und die anonyme Klick-Zählung der Kontakt-Buttons — werden <strong>erst geladen, wenn Sie dieser Kategorie zugestimmt haben</strong>. Vorher stellt Ihr Browser keinerlei Verbindung zu den Messdiensten her. Die Einwilligung ist freiwillig; ohne sie bleibt die Website vollständig nutzbar, lediglich ohne Reichweitenmessung.</p>
       <p><strong>Widerruf:</strong> Sie können die Kategorie „Statistik" jederzeit über die Schaltfläche oben oder über den Link „Cookie-Einstellungen" im Footer deaktivieren. Die Messung wird dann sofort beendet und die Seite einmal neu geladen, damit das bereits geladene Messskript vollständig entfernt wird. Anschließend wird kein Messdienst mehr nachgeladen.</p>
       <p><strong>Nachweis der Einwilligung:</strong> Ihre Auswahl wird lokal in Ihrem Browser gespeichert (LocalStorage-Schlüssel <code>buzhala_cookie_consent_v1</code>) — mit freigegebenen Kategorien, Version der Einwilligungs-Erklärung und Zeitstempel. Dieser Eintrag wird nicht an einen Server übertragen und dient als Nachweis nach Art. 7 Abs. 1 DSGVO.</p>
@@ -174,7 +174,7 @@
   <a href="cookies.html">Cookie-Einstellungen</a>
 </nav><div id="site-footer-mount"></div>
 
-<script src="assets/js/partials.js?v=5" defer></script>
+<script src="assets/js/partials.js?v=6" defer></script>
 <script src="assets/js/click-stats.js?v=5" defer></script>
 <script src="assets/js/mobile-menu.js?v=1" defer></script>
 

@@ -1,5 +1,10 @@
 # ---- Host-Redirect: apex -> www (eine kanonische Domain) ----
+# Hinweis: Pages wendet Host-spezifische Regeln nur an, wenn der Host als
+# Custom Domain des Projekts gefuehrt wird — beide Domains sind es, die
+# Regel griff mit Schema-Praefix aber nicht. Deshalb zusaetzlich die
+# Variante ohne Schema (Host-Muster) direkt darunter.
 https://gartenpflegeservicebuzhala.de/* https://www.gartenpflegeservicebuzhala.de/:splat 301
+gartenpflegeservicebuzhala.de/* https://www.gartenpflegeservicebuzhala.de/:splat 301
 
 # ---- Kanonische URLs der Rechtsseiten (ohne .html) ----
 /impressum.html /impressum 301
