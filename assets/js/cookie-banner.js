@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    Wird auf allen Seiten per <script defer> geladen.
 
-   WICHTIG (DSGVO/TTDSG):
+   WICHTIG (DSGVO/TDDDG):
    - Nicht-essenzielle Dienste (Cloudflare Web Analytics, Button-Klick-
      Statistik) werden ERST NACH ausdrücklicher Einwilligung geladen.
    - Das Skript-Tag des Beacon liegt in der HTML-Datei als "Data-Block"

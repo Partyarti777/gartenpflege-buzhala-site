@@ -7,7 +7,7 @@
    KEIN User-Identifier. Failt silent — blockiert niemals
    den eigentlichen Klick-Flow (tel:/wa.me-Navigation).
 
-   DSGVO/TTDSG: Der Tracker wird ERST NACH ausdrücklicher
+   DSGVO/TDDDG: Der Tracker wird ERST NACH ausdrücklicher
    Einwilligung aktiviert (Kategorie "Statistik"). Ohne
    Einwilligung wird keinerlei Daten übertragen.
 
