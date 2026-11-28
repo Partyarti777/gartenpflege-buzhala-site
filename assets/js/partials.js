@@ -110,9 +110,95 @@
     mount('#site-footer-mount', FOOTER_HTML);
   }
 
+  /* ---------------------------------------------------------------
+     Touch-Ziele (Apple HIG): 44x44 px mobil / 28x28 px Desktop.
+     Inline-Links im Fliesstext sind nur 16-19 px hoch (Telefonnummern,
+     E-Mail, Social-Links, Rechtslinks) und damit zu klein zum Tippen.
+     Wir messen jeden sichtbaren Inline-Link und vergeben .tap-target-fix
+     mit exakt berechnetem Padding, bis Hoehe UND Breite das Mindestmass
+     erreichen. Flex-/Block-Anker (Buttons, Navigation) sind bereits
+     gross genug und werden nicht angefasst.
+     --------------------------------------------------------------- */
+  var TAP_CLASS = 'tap-target-fix';
+
+  function tapMin() {
+    return window.innerWidth < 740 ? 44 : 28;
+  }
+
+  function enhanceTapTargets() {
+    var min = tapMin();
+    var links = document.querySelectorAll('a[href]');
+    var i, a, st, r, targets = [];
+
+    // 1) Kandidaten: nur echte Inline-Links (natuerliches display:inline).
+    //    Der Fix-Klasse wird vorher entfernt, damit die Messung immer den
+    //    Ausgangszustand beschreibt (idempotent, mehrfach aufrufbar).
+    for (i = 0; i < links.length; i++) {
+      a = links[i];
+      if (a.classList.contains(TAP_CLASS)) {
+        a.classList.remove(TAP_CLASS);
+        a.style.padding = '';
+      }
+      st = getComputedStyle(a);
+      if (st.display === 'none' || st.visibility === 'hidden') continue;
+      if (st.display !== 'inline') continue; // Buttons/Nav sind gross genug
+      r = a.getBoundingClientRect();
+      if (r.height <= 0 || r.width <= 0) continue;
+      if (r.height >= min && r.width >= min) continue; // bereits ok
+      targets.push({ el: a, h: r.height, w: r.width });
+    }
+
+    // 2) Padding berechnen: so viel, dass Hoehe UND Breite das
+    //    Mindestmass erreichen (+2 px Reserve gegen Rundung).
+    for (i = 0; i < targets.length; i++) {
+      a = targets[i].el;
+      var padY = Math.max(0, (min + 2 - targets[i].h) / 2);
+      var padX = Math.max(0, (min + 2 - targets[i].w) / 2);
+      a.classList.add(TAP_CLASS);
+      a.style.padding = padY.toFixed(2) + 'px ' + padX.toFixed(2) + 'px';
+    }
+
+    // 3) Verifizieren und nachbessern (inline-block kann die Zeilenbox
+    //    gegenueber der Inline-Variante veraendern)
+    for (var pass = 0; pass < 2; pass++) {
+      for (i = 0; i < targets.length; i++) {
+        a = targets[i].el;
+        r = a.getBoundingClientRect();
+        st = getComputedStyle(a);
+        var curY = parseFloat(st.paddingTop) || 0;
+        var curX = parseFloat(st.paddingLeft) || 0;
+        var dY = (min + 1 - r.height) / 2;
+        var dX = (min + 1 - r.width) / 2;
+        if (dY > 0.5) curY += dY;
+        if (dX > 0.5) curX += dX;
+        a.style.padding = curY.toFixed(2) + 'px ' + curX.toFixed(2) + 'px';
+      }
+    }
+  }
+
+  var tapTimer = null;
+  function scheduleTapTargets() {
+    if (tapTimer) clearTimeout(tapTimer);
+    tapTimer = setTimeout(function () {
+      tapTimer = null;
+      try { enhanceTapTargets(); } catch (e) { /* nie den Rest blockieren */ }
+    }, 120);
+  }
+
+  window.addEventListener('resize', scheduleTapTargets, { passive: true });
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', run);
+    document.addEventListener('DOMContentLoaded', function () {
+      run();
+      scheduleTapTargets();
+    });
   } else {
     run();
+    scheduleTapTargets();
   }
+
+  // Nach dem window.load (Bilder/Schriften koennen die Zeilenhoehe noch
+  // veraendern) und einmal spaeter (nachtraeglich injizierte Inhalte).
+  window.addEventListener('load', scheduleTapTargets);
+  setTimeout(scheduleTapTargets, 800);
 })();

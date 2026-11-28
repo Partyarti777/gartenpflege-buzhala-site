@@ -522,3 +522,17 @@ body.has-cookie-banner { padding-bottom: 200px; }
 }
 .legal-links-static a:hover { color: var(--link-hover, #0b1f17); }
 .legal-links-static .sep { opacity: .55; margin: 0 2px; }
+
+/* ===== Touch-Ziele (Apple HIG) =====
+   Inline-Links im Fliesstext (Telefonnummern, E-Mail, Social-Links,
+   Rechtslinks) sind nur 16-19 px hoch und damit zum Tippen zu klein.
+   assets/js/partials.js misst jeden sichtbaren Inline-Link und setzt
+   .tap-target-fix mit exakt berechnetem Padding, bis Hoehe UND Breite
+   das Mindestmass erreichen (44 px mobil / 28 px Desktop).
+   display:inline-block ist noetig, damit das Padding die Klickflaeche
+   tatsaechlich vergroessert (bei display:inline wuerde nur der
+   Textbereich mitwachsen). */
+.tap-target-fix {
+  display: inline-block;
+  vertical-align: baseline;
+}
