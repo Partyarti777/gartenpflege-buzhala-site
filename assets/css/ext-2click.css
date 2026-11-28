@@ -6,9 +6,9 @@
   padding: 0;
   max-width: 480px;
   width: calc(100% - 32px);
-  background: #ffffff;
+  background: var(--bg-card);
   box-shadow: 0 24px 48px rgba(14, 32, 24, 0.25), 0 2px 6px rgba(14, 32, 24, 0.08);
-  color: #0e2018;
+  color: var(--ink);
   font-family: 'Inter', system-ui, sans-serif;
 }
 .ext-2click-modal::backdrop {
@@ -40,9 +40,9 @@
   font-size: 1.4rem;
   font-weight: 400;
   cursor: pointer;
-  color: #6b7c75;
-  width: 36px;
-  height: 36px;
+  color: var(--ink-soft);
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   display: inline-flex;
   align-items: center;
@@ -51,9 +51,8 @@
   font-family: inherit;
   transition: background .15s, color .15s;
 }
-.ext-2click-close:hover,
-.ext-2click-close:focus { background: #f3efe2; color: #0e2018; outline: none; }
-.ext-2click-close:focus-visible { box-shadow: 0 0 0 3px rgba(63, 191, 181, 0.35); }
+.ext-2click-close:hover { background: var(--bg-soft); color: var(--ink); }
+.ext-2click-close:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .ext-2click-header {
   padding: 28px 28px 4px;
@@ -77,25 +76,25 @@
   font-family: 'Poppins', system-ui, sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #0e2018;
+  color: var(--ink);
   line-height: 1.3;
 }
 .ext-2click-text {
   padding: 12px 28px 0;
   margin: 0;
-  color: #4a5a55;
+  color: var(--ink-soft);
   line-height: 1.5;
   font-size: 0.95rem;
 }
 .ext-2click-text a {
-  color: #2da098;
+  color: var(--verified);
   text-decoration: underline;
 }
 .ext-2click-link {
   padding: 8px 28px 0;
   margin: 0;
-  font-size: 0.85rem;
-  color: #6b7c75;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
   word-break: break-all;
 }
 
@@ -119,17 +118,17 @@
 }
 .ext-2click-cancel {
   background: transparent;
-  border-color: #e2e8e3;
-  color: #0e2018;
+  border-color: var(--line);
+  color: var(--ink);
 }
-.ext-2click-cancel:hover { background: #f3efe2; border-color: #cbd4ce; }
+.ext-2click-cancel:hover { background: var(--bg-soft); border-color: var(--ink-soft); }
 .ext-2click-confirm {
-  background: #3FBFB5;
+  background: var(--primary);
   color: #ffffff;
-  border-color: #3FBFB5;
+  border-color: var(--primary);
 }
-.ext-2click-confirm:hover { background: #2da098; border-color: #2da098; transform: translateY(-1px); }
-.ext-2click-confirm:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(63, 191, 181, 0.4); }
+.ext-2click-confirm:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-1px); }
+.ext-2click-confirm:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 @media (max-width: 480px) {
   .ext-2click-header { padding: 24px 22px 4px; gap: 12px; }

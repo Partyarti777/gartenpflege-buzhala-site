@@ -11,9 +11,9 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <!-- ===== Preconnect: Contact-Worker (Form-Submit, spart ~100ms DNS+TLS) ===== -->
 <link rel="preconnect" href="https://buzhala-contact.buzhala-contact-worker.workers.dev" crossorigin>
-<link rel="stylesheet" href="brand.css?v=19">
-<link rel="stylesheet" href="main.css?v=20">
-<link rel="stylesheet" href="assets/css/ext-2click.css?v=1">
+<link rel="stylesheet" href="brand.css?v=21">
+<link rel="stylesheet" href="main.css?v=22">
+<link rel="stylesheet" href="assets/css/ext-2click.css?v=2">
 <style>
   /* 404 — zentriertes Hero-Layout */
   .notfound-page {
@@ -38,7 +38,7 @@
     color: var(--ink);
   }
   .notfound-page p {
-    color: #4a5e57;
+    color: var(--ink-soft);
     max-width: 520px;
     margin: 0 auto 28px;
     line-height: 1.55;
@@ -61,23 +61,24 @@
     color: white !important;
   }
   .notfound-page .cta:focus-visible {
-    outline: 3px solid rgba(63,191,181,.45);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <div id="site-header-mount"></div>
 
-<section class="notfound-page" aria-label="Seite nicht gefunden">
+<main id="main" class="notfound-page" aria-label="Seite nicht gefunden">
   <div class="wrap">
     <div class="lbl-404" aria-hidden="true">404</div>
     <h1>Seite nicht gefunden</h1>
     <p>Die Seite, die du suchst, existiert nicht oder wurde verschoben.</p>
     <a class="cta" href="/">Zurück zur Startseite</a>
   </div>
-</section>
+</main>
 
 <div id="site-footer-mount"></div>
 

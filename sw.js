@@ -17,7 +17,7 @@
 //     <img> JPEG): nur EIN Origin-Fetch, beide Requests bekommen
 //     dieselbe Response.
 
-const CACHE_VERSION = 'buzhala-v5';
+const CACHE_VERSION = 'buzhala-v7';
 
 const PRECACHE_URLS = [
   '/',

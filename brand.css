@@ -40,6 +40,139 @@
   --shadow-pop: 0 10px 30px -10px rgba(217,119,6,.45);
   --radius: 14px;
   --maxw: 1180px;
+
+  /* Erweiterte Semantik-Tokens (HIG) */
+  --link-hover: #0f4a2e;
+  --header-bg: rgba(251,250,246,.92);
+  --tint-primary: rgba(31,107,74,.12);
+  --tint-primary-strong: rgba(31,107,74,.12);
+  --tint-accent: rgba(63,191,181,.18);
+  --chip-bg: rgba(11,31,23,.08);
+  --brand-mark-a: #3fbfb5;
+  --brand-mark-b: #155839;
+
+  /* ===== HIG-Semantik-Tokens =====
+     Semantische Rollen statt Farbwerte: so kann der Dark Mode
+     (prefers-color-scheme) und "Increase Contrast"
+     (prefers-contrast: more) nur die Tokens umschalten, ohne
+     jede Komponente anzufassen. Alle Werte sind gegen die
+     jeweils zugehörige Fläche auf >= 4.5:1 geprüft. */
+  --link: #155839;          /* Linktext auf --bg / --bg-card   (8.4:1) */
+  --star: #8f6410;          /* Sterne auf Weiß/--bg-soft        (5.3:1) */
+  --star-deep: #7d5a0d;     /* Sterne bei Increase Contrast     (6.0:1) */
+  --verified: #17756b;      /* "Verifiziert"-Badge              (5.5:1) */
+  --wa: #0f6d33;            /* WhatsApp-Button (weiße Schrift)  (6.5:1) */
+  --wa-ink: #0f6d33;         /* WhatsApp-Icon auf getintetem Grund (5.9:1) */
+  --wa-icon: #25D366;       /* reines Icon/Brand-Grün, kein Text */
+  --teal-deep: #17756b;     /* Verlauf mit weißem Text         (5.5:1) */
+  --focus: #0b5f45;         /* Fokusring auf heller Fläche      (7.7:1) */
+  --bg-inverse: #0e442c;    /* Footer/Hero-Flächen (dunkel) */
+  --ink-inverse: #d6e3da;   /* Text auf --bg-inverse           (13.5:1) */
+  --error: #b3261e;         /* Fehlertext/-rahmen              (6.4:1) */
+  --error-bg: #fdecea;
+  --ok: #1b5e20;
+  --ok-bg: #e8f5e9;
+  --badge-bg: #b45309;      /* Hinweis-Badge mit weisser Schrift (5.0:1) */
+  --badge-ink: #ffffff;
+}
+
+/* ============================================================
+   DARK MODE — folgt der Systemeinstellung (HIG: keine eigene
+   App-Schaltfläche, nur die Systempräferenz respektieren).
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #2c7556;
+    --primary-dark: #235f47;
+    --primary-darker: #1a3d2e;
+    --accent: #e0b23c;
+    --accent-dark: #c99a2e;
+    --turquoise: #6fd8c4;
+    --turquoise-dark: #4fc9b8;
+    --ink: #e8f0ea;
+    --ink-soft: #a9bcae;
+    --line: #2f4038;
+    --bg: #0f1613;
+    --bg-soft: #16211c;
+    --bg-card: #1a2620;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px -6px rgba(0,0,0,.5);
+    --shadow-md: 0 4px 6px rgba(0,0,0,.45), 0 20px 40px -16px rgba(0,0,0,.6);
+    --shadow-pop: 0 10px 30px -10px rgba(224,178,60,.35);
+
+    --link: #6fd8c4;        /* 10.7:1 auf --bg */
+    --star: #e0b23c;        /*  9.3:1 auf --bg */
+    --star-deep: #e0b23c;
+    --verified: #6fd8c4;    /*  9.2:1 auf --bg-card */
+    --wa: #15803d;          /*  5.0:1 mit weißer Schrift */
+    --wa-ink: #4ade80;        /*  7.5:1 auf getintetem Grund */
+    --teal-deep: #2c7556;   /*  5.6:1 mit weißer Schrift */
+    --focus: #7fd3b0;       /*  8.8:1 auf --bg */
+    --bg-inverse: #101915;
+    --ink-inverse: #d6e3da;
+    --error: #ffb4ab;
+    --error-bg: #3a1515;
+    --ok: #7fd8a4;
+    --ok-bg: #16301f;
+    --link-hover: #8fe6d6;
+    --header-bg: rgba(15,22,19,.92);
+    --tint-primary: rgba(111,216,196,.18);
+    --tint-primary-strong: rgba(111,216,196,.2);
+    --tint-accent: rgba(111,216,196,.2);
+    --chip-bg: rgba(255,255,255,.1);
+    --brand-mark-a: #2c7556;
+    --brand-mark-b: #143025;
+    --badge-bg: #8a5a10;      /*  5.9:1 mit weisser Schrift */
+    --badge-ink: #ffffff;
+  }
+}
+
+/* ============================================================
+   INCREASE CONTRAST — HIG/Barrierefreiheit: Systemwunsch
+   "more" erhöht die Kontraststärke von Text und Flächen.
+   ============================================================ */
+@media (prefers-contrast: more) {
+  :root {
+    --ink: #08150f;
+    --ink-soft: #2b3a33;
+    --line: #6f7d76;
+    --link: #0d4a2e;
+    --star: #6b4a00;
+    --star-deep: #5a3d00;
+    --verified: #0f5f57;
+    --wa: #0a5a29;
+    --teal-deep: #0f5f57;
+    --focus: #063f2c;
+    --link-hover: #063f2c;
+    --header-bg: #ffffff;
+    --tint-primary: rgba(13,74,46,.14);
+    --tint-primary-strong: rgba(13,74,46,.2);
+    --tint-accent: rgba(23,119,107,.18);
+    --chip-bg: rgba(11,31,23,.12);
+    --badge-bg: #7a4a08;      /*  6.6:1 mit weisser Schrift */
+    --badge-ink: #ffffff;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ffffff;
+    --ink-soft: #d2e2d8;
+    --line: #7d8f85;
+    --link: #8fe6d6;
+    --star: #f0c85a;
+    --star-deep: #f0c85a;
+    --verified: #8fe6d6;
+    --wa: #1f9c4d;
+    --teal-deep: #2c7556;
+    --focus: #9ff0d8;
+    --link-hover: #bdf7ea;
+    --header-bg: #0f1613;
+    --tint-primary: rgba(143,230,214,.2);
+    --tint-primary-strong: rgba(143,230,214,.26);
+    --tint-accent: rgba(143,230,214,.22);
+    --chip-bg: rgba(255,255,255,.14);
+    --badge-bg: #6b4307;      /*  7.4:1 mit weisser Schrift */
+    --badge-ink: #ffffff;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -55,8 +188,8 @@ body {
 }
 
 img, svg { max-width: 100%; display: block; }
-a { color: var(--primary-dark); text-decoration: none; }
-a:hover { color: var(--primary); text-decoration: underline; }
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
 h1, h2, h3, h4, h5 {
   font-family: 'Poppins', system-ui, sans-serif;
   color: var(--ink);
@@ -74,7 +207,7 @@ p { margin: 0 0 1em; }
 /* =================== HEADER (Subpages) =================== */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(251,250,246,.92);
+  background: var(--header-bg);
   backdrop-filter: saturate(140%) blur(8px);
   -webkit-backdrop-filter: saturate(140%) blur(8px);
   border-bottom: 1px solid var(--line);
@@ -85,12 +218,13 @@ p { margin: 0 0 1em; }
 }
 .brand {
   display: flex; align-items: center; gap: 12px;
+  min-height: 44px;
   text-decoration: none; color: inherit;
 }
 .brand:hover { text-decoration: none; }
 .brand-mark {
-  width: 38px; height: 38px;
-  background: linear-gradient(135deg, var(--turquoise) 0%, var(--primary-dark) 100%);
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--brand-mark-a) 0%, var(--brand-mark-b) 100%);
   border-radius: 10px;
   display: grid; place-items: center;
   color: white; flex: none;
@@ -101,7 +235,7 @@ p { margin: 0 0 1em; }
   color: var(--ink);
 }
 .brand-tag {
-  font-size: .78rem; color: var(--ink-soft); line-height: 1.1;
+  font-size: .8125rem; color: var(--ink-soft); line-height: 1.1;
   display: block; margin-top: 2px;
 }
 
@@ -110,16 +244,21 @@ p { margin: 0 0 1em; }
 }
 .site-header nav a {
   padding: 8px 14px; border-radius: 8px;
+  min-height: 44px;
+  display: inline-flex; align-items: center;
   font-weight: 500; font-size: .92rem;
   color: var(--ink-soft);
 }
 .site-header nav a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+/* Telefon-Link: "01573 4405927 Mobil" — als Flex-Container würde der
+   Leerraum zwischen <strong> und Text verschwinden, deshalb eigener Gap. */
+.site-header nav a.nav-phone-link { display: inline-flex; align-items: center; gap: 6px; }
 .site-header nav a.cta {
   background: var(--primary);
   color: white;
 }
 .site-header nav a.cta:hover { background: var(--primary-dark); color: white; }
-.site-header nav a.current { color: var(--primary-dark); font-weight: 600; }
+.site-header nav a.current { color: var(--link); font-weight: 600; }
 
 @media (max-width: 720px) {
   .brand-tag { display: none; }
@@ -137,7 +276,7 @@ p { margin: 0 0 1em; }
   font-family: 'Poppins', sans-serif;
   font-weight: 600; font-size: .82rem;
   text-transform: uppercase; letter-spacing: .08em;
-  color: var(--primary-dark);
+  color: var(--link);
   margin-bottom: 12px;
 }
 .subpage-hero .eyebrow .dot {
@@ -158,7 +297,7 @@ p { margin: 0 0 1em; }
 }
 .legal-section h3 {
   font-size: 1.05rem; margin-top: 24px; margin-bottom: 8px;
-  color: var(--primary-dark);
+  color: var(--link);
 }
 .legal-section p, .legal-section li {
   color: var(--ink-soft); line-height: 1.7;
@@ -186,19 +325,19 @@ p { margin: 0 0 1em; }
 }
 .cookie-category h3 {
   font-size: 1.1rem; margin: 0 0 6px;
-  color: var(--primary-dark);
+  color: var(--link);
 }
 .cookie-category .cat-meta {
   display: inline-block;
-  font-size: .8rem; font-weight: 600;
+  font-size: .8125rem; font-weight: 600;
   text-transform: uppercase; letter-spacing: .06em;
-  background: var(--turquoise);
+  background: var(--teal-deep);
   color: white;
   padding: 3px 10px;
   border-radius: 4px;
   margin-bottom: 12px;
 }
-.cookie-category.required .cat-meta { background: var(--accent); }
+.cookie-category.required .cat-meta { background: var(--badge-bg); color: var(--badge-ink); }
 .cookie-category p { margin-bottom: 10px; }
 .cookie-category p:last-child { margin-bottom: 0; }
 .cookie-provider {
@@ -213,27 +352,28 @@ p { margin: 0 0 1em; }
 
 .back-link {
   display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px;
   margin-top: 36px;
   font-weight: 600;
-  color: var(--primary-dark);
+  color: var(--link);
 }
 
 /* =================== FOOTER (Subpages, vereinfacht) =================== */
 .site-footer {
-  background: var(--primary-darker);
-  color: #d6e3da;
+  background: var(--bg-inverse);
+  color: var(--ink-inverse);
   padding: 40px 0 24px;
   font-size: .92rem;
 }
-.site-footer a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); }
-.site-footer a:hover { color: var(--turquoise); }
+.site-footer a { color: var(--ink-inverse); text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); }
+.site-footer a:hover { color: var(--link-hover); }
 .site-footer .wrap {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 36px;
 }
 .site-footer h5 {
-  color: white;
+  color: var(--ink-inverse);
   font-family: 'Poppins', sans-serif;
   font-size: .95rem;
   margin: 0 0 12px;
@@ -242,17 +382,49 @@ p { margin: 0 0 1em; }
 }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: 6px; }
-.site-footer .meta { color: #95b1a3; font-size: .85rem; margin-top: 12px; }
+.site-footer .meta { color: var(--ink-inverse); font-size: .8125rem; opacity: .8; margin-top: 12px; }
 .site-footer .footer-bottom {
   grid-column: 1 / -1;
   border-top: 1px solid rgba(255,255,255,.12);
   padding-top: 16px; margin-top: 16px;
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  font-size: .85rem; color: #95b1a3;
+  font-size: .8125rem; color: var(--ink-inverse); opacity: .8;
 }
-.site-footer .footer-bottom a { color: #d6e3da; text-decoration: none; }
+.site-footer .footer-bottom a { color: var(--ink-inverse); text-decoration: none; }
 .site-footer .footer-bottom a:hover { color: var(--turquoise); }
 
 @media (max-width: 720px) {
   .site-footer .wrap { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ============================================================
+   HIG-GLOBAL (auf allen Seiten)
+   - Skip-Link (Tastatur-Shortcut zum Inhalt)
+   - Einheitlicher, kontraststarker Fokus-Ring
+   - Reduced Motion: kein Smooth-Scroll
+   ============================================================ */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 0 0 12px 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
