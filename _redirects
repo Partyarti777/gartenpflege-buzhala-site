@@ -1,3 +1,7 @@
+# ---- Host-Redirect: apex -> www (eine kanonische Domain) ----
+https://gartenpflegeservicebuzhala.de/* https://www.gartenpflegeservicebuzhala.de/:splat 301
+
+# ---- Kanonische URLs der Rechtsseiten (ohne .html) ----
 /impressum.html /impressum 301
 /datenschutz.html /datenschutz 301
 /cookies.html /cookies 301
@@ -10,4 +14,3 @@
 
 # Alte Archiv-Version (veraltete Rechtsseiten) darf nicht erreichbar sein
 /v2-archiv_2026-07-02/* / 301
-

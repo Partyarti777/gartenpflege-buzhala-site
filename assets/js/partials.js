@@ -68,7 +68,7 @@
     '            <span class="small">Külsheim · Main-Tauber-Kreis</span>',
     '          </span>',
     '        </a>',
-    '        <p>Ihr Gärtner aus Külsheim-Hundheim. Eigener Betrieb seit 2017, über 25 Jahre Erfahrung im Main-Tauber-Kreis. Rasenpflege, Heckenschnitt, Rollrasen, Pflasterarbeiten und mehr.</p>',
+    '        <p>Ihr Gärtner aus Külsheim-Hundheim. Eigener Betrieb seit 2017 — über 25 Jahre Berufserfahrung im Garten- und Landschaftsbau. Rasenpflege, Heckenschnitt, Rollrasen, Pflasterarbeiten und mehr.</p>',
     '      </div>',
     '      <div>',
     '        <h5>Kontakt</h5>',
@@ -94,7 +94,6 @@
     '    </div>',
     '    <div class="footer-bottom">',
     '      <span>© 2017–2026 Gartenpflege &amp; Service Buzhala · Külsheim-Hundheim</span>',
-    '      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="widerruf.html">Widerrufsrecht</a> · <a href="cookies.html">Cookie-Einstellungen</a></span>',
     '    </div>',
     '  </div>',
     '</footer>'

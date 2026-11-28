@@ -10,7 +10,7 @@
 <!-- ===== Font-Preload für Above-the-Fold (Poppins 700 + Inter 400) ===== -->
 <link rel="preload" href="/fonts/pxiByp8kv8JHgFVrLCz7Z11lFc-K.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="main.css?v=23">
+<link rel="stylesheet" href="main.css?v=24">
 <link rel="stylesheet" href="assets/css/ext-2click.css?v=2">
 <!-- ===== Meta-Tag-Optimierung 2026-07-02 · V1 als Default ===== -->
 <!-- 3 Title-Varianten:
@@ -414,9 +414,11 @@
   .hero-meta-item .lbl { font-size: 0.85rem; color: var(--ink-soft); }
   .stars { color: var(--accent); letter-spacing: 0.02em; }
 
-  /* ===== Bewertungssterne mit Teilfuellung (4,9 von 5) =====
+  /* ===== Bewertungssterne mit Teilfuellung (Ø 4,9 von 5) =====
+     Der Wert ist der Durchschnitt aus den beiden Portal-Bewertungen
+     (Google 4,8 + Cylex 5,0). Er wird sichtbar als "Ø 4,9" ausgewiesen.
      Alle fuenf Sterne tragen dieselbe Kontur (Text-Outline). Darueber
-     liegt eine Fuell-Ebene, die per background-clip:text nur bis 94%
+     liegt eine Fuell-Ebene, die per background-clip:text nur bis 97,4%
      der Zeilenbreite gefuellt wird: 4 volle Sterne + 90% des letzten
      (4,9 von 5). Die Kontur der fuenf bleibt dadurch einheitlich. */
   .stars-partial .stars-row { position: relative; display: inline-block; }
@@ -1399,6 +1401,16 @@
     border-radius: var(--radius);
     border: 1px solid var(--line);
   }
+  /* Honeypot-Feld: unsichtbar fuer Menschen, von Bots ausgefuellt */
+  .hp-field {
+    position: absolute !important;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
   .contact-form label {
     display: block;
     font-size: 0.9375rem;
@@ -1866,7 +1878,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-center">
-        <h1>Gartenpflege in <span class="turkis">Külsheim</span> &amp; Main-Tauber-Kreis — <span class="turkis">seit über 25 Jahren</span> in besten Händen.</h1>
+        <h1>Gartenpflege in <span class="turkis">Külsheim</span> &amp; Main-Tauber-Kreis — <span class="turkis">seit 2017</span> in besten Händen.</h1>
         <p class="hero-sub">Gartenpflege in <strong>Külsheim, Tauberbischofsheim, Wertheim &amp; Main-Tauber-Kreis</strong>. <strong>Festpreis auf Anfrage</strong> — kostenlose Vor-Ort-Beratung.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary btn-large" href="#kontakt">
@@ -1878,11 +1890,11 @@
         <div class="hero-meta">
           <div class="hero-meta-item">
             <span class="num">25+</span>
-            <span class="lbl">Jahre Erfahrung</span>
+            <span class="lbl">Jahre Berufserfahrung</span>
           </div>
           <div class="hero-meta-item">
-            <span class="num stars stars-partial" role="img" aria-label="Bewertung: 4,9 von 5 Sternen"><span class="stars-row"><span class="stars-outline" aria-hidden="true">★★★★★</span><span class="stars-fill" aria-hidden="true">★★★★★</span></span></span>
-            <span class="lbl">4,8 ★ Google · 5,0 ★ Cylex — echte Bewertungen</span>
+            <span class="num stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus Google 4,8 und Cylex 5,0"><span class="stars-row"><span class="stars-outline" aria-hidden="true">★★★★★</span><span class="stars-fill" aria-hidden="true">★★★★★</span></span></span>
+            <span class="lbl">Ø 4,9 ★ — Durchschnitt aus Google (4,8) und Cylex (5,0)</span>
           </div>
           <div class="hero-meta-item">
             <span class="num">✓</span>
@@ -1980,7 +1992,7 @@
       </div>
       <div>
         <span class="eyebrow"><span class="dot"></span> Über uns</span>
-        <h2>Seit 2017 in eigener Hand — mit über 25 Jahren Erfahrung.</h2>
+        <h2>Seit 2017 in eigener Hand — mit über 25 Jahren Erfahrung im Garten- und Landschaftsbau.</h2>
         <p>Wir sind <strong>Gartenpflege & Service Buzhala</strong> aus Külsheim-Hundheim und betreuen Privatkunden, Hausverwaltungen und Gewerbe im Main-Tauber-Kreis. Was im Jahr 2017 mit dem ersten eigenen Kundengarten begann, ist heute ein verlässlicher Partner in der Region. Davor: über 20 Jahre Berufserfahrung im Garten- und Landschaftsbau — die Erfahrung aus renommierten Betrieben der Region fließt in jeden Auftrag mit ein.</p>
         <p>Wir arbeiten ausschließlich mit eigenem Werkzeug, eigenem Anhänger und versichertem Personal — Sie haben immer einen festen Ansprechpartner und ein verbindliches Angebot. Keine Subunternehmer, keine Überraschungen.</p>
         <ul class="about-points">
@@ -2373,7 +2385,7 @@
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span> Kontakt aufnehmen</span>
       <h2>Lassen Sie uns über Ihren Garten sprechen.</h2>
-      <p class="section-sub">Rufen Sie an, schreiben Sie WhatsApp, senden Sie eine E-Mail oder nutzen Sie das Formular. Wir antworten in der Regel noch am selben Tag — spätestens am nächsten Werktag.</p>
+      <p class="section-sub">Rufen Sie an, schreiben Sie WhatsApp, senden Sie eine E-Mail oder nutzen Sie das Formular. Wir melden uns persönlich bei Ihnen.</p>
     </div>
 
     <!-- Prominente Quick-Contact-Leiste entfernt: Festnetz / WhatsApp / Email / Standort
@@ -2401,7 +2413,7 @@
           <li>
             <a href="mailto:gartenpflegebuzhala@gmail.com">
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-              <div><span class="meta">E-Mail · Antwort binnen 24 Std</span><span class="val">gartenpflegebuzhala@gmail.com</span></div>
+              <div><span class="meta">E-Mail</span><span class="val">gartenpflegebuzhala@gmail.com</span></div>
             </a>
           </li>
           <li>
@@ -2426,6 +2438,12 @@
       <!-- Rechts: Formular -->
       <form class="contact-form" name="anfrage" id="contact-form" novalidate>
         <input type="hidden" name="subject" value="Neue Anfrage über gartenpflegeservicebuzhala.de" />
+        <!-- Honeypot gegen Spam-Bots: fuer Menschen unsichtbar, von Bots ausgefuellt.
+             Der Worker verwirft Anfragen stillschweigend, wenn das Feld befuellt ist. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Bitte nicht ausfuellen</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite" hidden></div>
         <span class="form-eyebrow">Schriftliche Anfrage</span>
         <h3>Festpreis-Angebot kostenlos anfordern</h3>
@@ -2471,7 +2489,6 @@
         </div>
 
         <button type="submit" id="contact-submit">Anfrage senden — kostenlos &amp; unverbindlich</button>
-        <p class="form-trust" style="margin:10px 0 0;font-size:0.8125rem;color:var(--ink-soft);text-align:center;">★★★★★ <strong>4,8 Google</strong> · <strong>5,0 Cylex</strong> · Antwort meist noch heute · DSGVO-konform</p>
         <p class="form-note">Wir nutzen Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Details zur Speicherdauer und zu Ihren Rechten finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </form>
     </div>
@@ -2510,7 +2527,12 @@
           </section>
 </main>
 <!-- ===== FOOTER ===== -->
-<div id="site-footer-mount"></div>
+<nav class="legal-links-static" aria-label="Rechtliches">
+  <a href="impressum.html">Impressum</a><span class="sep">·</span>
+  <a href="datenschutz.html">Datenschutz</a><span class="sep">·</span>
+  <a href="widerruf.html">Widerrufsrecht</a><span class="sep">·</span>
+  <a href="cookies.html">Cookie-Einstellungen</a>
+</nav><div id="site-footer-mount"></div>
 
 
 
@@ -2840,10 +2862,10 @@
 })();
 </script>
 
-<script src="assets/js/partials.js?v=3" defer></script>
+<script src="assets/js/partials.js?v=4" defer></script>
 <script src="assets/js/click-stats.js?v=5" defer></script>
 <script src="assets/js/mobile-menu.js?v=1" defer></script>
 <script src="assets/js/ext-2click.js?v=1" defer></script>
-<script src="assets/js/cookie-banner.js?v=4" defer></script>
+<script src="assets/js/cookie-banner.js?v=5" defer></script>
 </body>
 </html>

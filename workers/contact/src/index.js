@@ -103,6 +103,16 @@ export default {
       return new Response(JSON.stringify({ ok: true }), { status: 200, headers: corsHeaders });
     }
 
+    // Datenschutz-Einwilligung: MUSS serverseitig geprueft werden, sonst
+    // koennten Anfragen ohne Einwilligung trotzdem verarbeitet werden.
+    const consent = (form.get('consent-datenschutz') || '').toString().trim().toLowerCase();
+    if (!['on', 'true', '1', 'yes'].includes(consent)) {
+      return new Response(
+        JSON.stringify({ error: 'consent_required', message: 'Ohne Einwilligung in die Datenverarbeitung koennen wir die Anfrage nicht bearbeiten.' }),
+        { status: 400, headers: corsHeaders },
+      );
+    }
+
     const name = (form.get('name') || '').toString().trim();
     const phone = (form.get('phone') || '').toString().trim();
     const email = (form.get('email') || '').toString().trim();

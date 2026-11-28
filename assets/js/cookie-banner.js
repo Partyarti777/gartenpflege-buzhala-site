@@ -32,7 +32,7 @@
     '      </div>',
     '      <div class="cookie-actions">',
     '        <button type="button" class="btn btn-secondary-outline cookie-btn cookie-btn-reject" data-cookie="necessary">Ablehnen</button>',
-    '        <button type="button" class="btn btn-primary cookie-btn cookie-btn-accept" data-cookie="all">Alle akzeptieren</button>',
+    '        <button type="button" class="btn btn-secondary-outline cookie-btn cookie-btn-equal" data-cookie="all">Alle akzeptieren</button>',
     '      </div>',
     '      <div class="cookie-actions-secondary">',
     '        <button type="button" class="cookie-link-btn" data-cookie="settings">Einstellungen anpassen</button>',

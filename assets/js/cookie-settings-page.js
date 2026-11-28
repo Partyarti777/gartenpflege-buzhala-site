@@ -36,38 +36,56 @@
     }
 
     if (!api) {
-      setStatus('Cookie-Verwaltung konnte nicht initialisiert werden. Bitte Seite neu laden.', false);
+      // Reihenfolge-Sicherung: cookie-banner.js stellt die API bereit. Falls
+      // dieses Skript (z. B. bei Cache/Herkunft) zuerst laeuft, kurz warten,
+      // statt die Einstellungen zu deaktivieren.
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        if (window.BuzhalaConsent) {
+          clearInterval(timer);
+          api = window.BuzhalaConsent;
+          init();
+        } else if (tries > 40) {
+          clearInterval(timer);
+          setStatus('Cookie-Verwaltung konnte nicht initialisiert werden. Bitte Seite neu laden.', false);
+        }
+      }, 50);
       return;
     }
 
-    syncCheckbox();
+    init();
 
-    var rejectBtn = document.getElementById('cookieInlineReject');
-    var saveBtn = document.getElementById('cookieInlineSave');
-    var allBtn = document.getElementById('cookieInlineAll');
+    function init() {
+      syncCheckbox();
 
-    if (rejectBtn) {
-      rejectBtn.addEventListener('click', function () {
-        api.set(false);
-        syncCheckbox();
-        setStatus('Sie haben die Statistik abgelehnt — „Notwendig" bleibt aktiv. Die Messung ist beendet.');
-      });
-    }
+      var rejectBtn = document.getElementById('cookieInlineReject');
+      var saveBtn = document.getElementById('cookieInlineSave');
+      var allBtn = document.getElementById('cookieInlineAll');
 
-    if (saveBtn) {
-      saveBtn.addEventListener('click', function () {
-        api.set(!!(statBox && statBox.checked));
-        syncCheckbox();
-        setStatus('Ihre Auswahl wurde gespeichert.');
-      });
-    }
+      if (rejectBtn) {
+        rejectBtn.addEventListener('click', function () {
+          api.set(false);
+          syncCheckbox();
+          setStatus('Sie haben die Statistik abgelehnt — „Notwendig" bleibt aktiv. Die Messung ist beendet.');
+        });
+      }
 
-    if (allBtn) {
-      allBtn.addEventListener('click', function () {
-        api.set(true);
-        syncCheckbox();
-        setStatus('Alle Kategorien akzeptiert. Danke!');
-      });
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function () {
+          api.set(!!(statBox && statBox.checked));
+          syncCheckbox();
+          setStatus('Ihre Auswahl wurde gespeichern.');
+        });
+      }
+
+      if (allBtn) {
+        allBtn.addEventListener('click', function () {
+          api.set(true);
+          syncCheckbox();
+          setStatus('Alle Kategorien akzeptiert. Danke!');
+        });
+      }
     }
   });
 })();

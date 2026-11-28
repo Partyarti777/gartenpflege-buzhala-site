@@ -321,14 +321,17 @@ body.has-cookie-banner { padding-bottom: 200px; }
 }
 /* TTDSG §25: "Ablehnen" und "Alle akzeptieren" müssen gleichwertig sein —
    gleiche Größe, gleiche Schriftstärke, kein visuelles Downranking des
-   Ablehnen-Buttons (kein Textlink, kein transparenter Hintergrund). */
-.cookie-actions .cookie-btn-reject {
+   Ablehnen-Buttons (kein Textlink, kein transparenter Hintergrund).
+   Der Akzeptieren-Button nutzt daher dieselbe Optik (.cookie-btn-equal). */
+.cookie-actions .cookie-btn-reject,
+.cookie-actions .cookie-btn-equal {
   background: var(--bg-soft);
   color: var(--ink);
   border-color: var(--line);
   font-weight: 600;
 }
-.cookie-actions .cookie-btn-reject:hover {
+.cookie-actions .cookie-btn-reject:hover,
+.cookie-actions .cookie-btn-equal:hover {
   background: var(--tint-primary);
   border-color: var(--ink-soft);
   transform: translateY(-1px);
@@ -498,3 +501,24 @@ body.has-cookie-banner { padding-bottom: 200px; }
 .cookie-inline-settings .btn { min-width: 140px; }
 .cookie-inline-status { margin: 16px 0 0; color: var(--ok); font-weight: 500; }
 .cookie-inline-status.ok::before { content: "✓ "; }
+
+/* ===== Rechtliches-Navigationsleiste (statisch im HTML, nicht per JS) =====
+   Die Rechtslinks stehen bewusst direkt im HTML jeder Seite: damit sind
+   Impressum, Datenschutz, Widerruf und Cookie-Einstellungen auch ohne
+   JavaScript, fuer Crawler und fuer jeden Besucher erreichbar. */
+.legal-links-static {
+  padding: 22px 20px 26px;
+  background: var(--bg-soft, #f3efe2);
+  border-top: 1px solid var(--line, rgba(11,31,23,.1));
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--ink-soft, #4a5a52);
+}
+.legal-links-static a {
+  color: var(--ink, #0b1f17);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: 0 4px;
+}
+.legal-links-static a:hover { color: var(--link-hover, #0b1f17); }
+.legal-links-static .sep { opacity: .55; margin: 0 2px; }
