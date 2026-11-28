@@ -179,7 +179,7 @@ export default {
       <hr>
       <p style="color:#666;font-size:0.85em;">
         Gesendet: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}<br>
-        IP (anonymisiert): ${(request.headers.get('CF-Connecting-IP') || 'unknown').slice(0, 12)}...<br>
+        IP (gekuerzt, 12 Zeichen): ${(request.headers.get('CF-Connecting-IP') || 'unknown').slice(0, 12)}...<br>
         Land: ${request.cf?.country || 'unknown'}
       </p>
     `;
@@ -197,7 +197,7 @@ ${message}
 
 --
 Gesendet: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}
-IP (anonymisiert): ${(request.headers.get('CF-Connecting-IP') || 'unknown').slice(0, 12)}...
+IP (gekuerzt, 12 Zeichen): ${(request.headers.get('CF-Connecting-IP') || 'unknown').slice(0, 12)}...
 Land: ${request.cf?.country || 'unknown'}
     `;
 
