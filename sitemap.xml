@@ -1,10 +1,12 @@
-# ============================================================
-# sitemap.xml · Gartenpflege Buzhala
-# Live-Domain: gartenpflegeservicebuzhala.de
-# Generated: 2026-11-27
-# ============================================================
-
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     sitemap.xml · Gartenpflege Buzhala
+     Live-Domain: gartenpflegeservicebuzhala.de
+     Generated: 2026-11-29
+     Hinweis: Die XML-Deklaration muss die ERSTE Zeile der Datei sein.
+     Text vor der Deklaration macht die Sitemap fuer Parser ungueltig
+     ("Data at the root level is invalid") — Suchmaschinen lesen sie dann nicht.
+     ============================================================ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>

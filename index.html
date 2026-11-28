@@ -436,6 +436,12 @@
   }
   .hero.hero-with-video .stars { --stars-fill: #fbfaf6; --stars-empty: rgba(251,250,246,.65); }
 
+  /* Bewertungssterne im Bewertungs-Header (heller Hintergrund):
+     gleiche Teilfuellung wie im Hero, aber mit dunkler Kontur und goldener
+     Fuellung — 4 volle Sterne + 90 % des 5. (Ø 4,9), KEINE Bestnote. */
+  .rating-num .stars-partial { --stars-fill: var(--star); --stars-empty: rgba(11,31,23,.32); font-size: 1.5rem; vertical-align: .06em; }
+  .rating-num .stars-partial .stars-row { line-height: 1; }
+
   /* Stylized garden illustrations (pure CSS) */
   .hv-1 {
     top: 0; left: 0; width: 62%; height: 52%;
@@ -1894,7 +1900,7 @@
           </div>
           <div class="hero-meta-item">
             <span class="num stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus Google 4,8 und Cylex 5,0"><span class="stars-row"><span class="stars-outline" aria-hidden="true">★★★★★</span><span class="stars-fill" aria-hidden="true">★★★★★</span></span></span>
-            <span class="lbl">Ø 4,9 ★ — Durchschnitt aus Google (4,8) und Cylex (5,0)</span>
+            <span class="lbl">Ø 4,9 ★ — Durchschnitt aus 10 Bewertungen (Google 4,8 · Cylex 5,0)</span>
           </div>
           <div class="hero-meta-item">
             <span class="num">✓</span>
@@ -2039,12 +2045,12 @@
     </div>
     <div class="testi-head">
   <div class="rating-combined">
-    <div class="rating-num">4,8 <span class="stars-inline">★★★★☆</span></div>
-    <div class="rating-label">Google-Bewertung: 4,8 ★ · Cylex-Bewertung: 5,0 ★ — Originaltexte von den jeweiligen Plattformen</div>
+    <div class="rating-num">4,9 <span class="stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus 10 Bewertungen (6 Google, 4 Cylex)"><span class="stars-row"><span class="stars-outline" aria-hidden="true">★★★★★</span><span class="stars-fill" aria-hidden="true">★★★★★</span></span></span></div>
+    <div class="rating-label">Ø 4,9 ★ — Durchschnitt aus 10 Bewertungen (6 Google, 4 Cylex) — Originaltexte 1:1 von den jeweiligen Plattformen</div>
   </div>
 </div>
 <div class="testi-summary">
-      <strong>Echte Bewertungen</strong> aus Google (4,8 ⭐) und Cylex (5,0 ⭐) — die Bewertungstexte stammen 1:1 von den Original-Plattformen. <strong>Die Namen der Bewertenden haben wir zur Wahrung ihrer Privatsphäre abgekürzt</strong>; die vollständigen Bewertungen sind auf Google und Cylex einsehbar.
+      <strong>Echte Bewertungen</strong> aus Google (4,8 ⭐) und Cylex (5,0 ⭐) — die Bewertungstexte stammen 1:1 von den Original-Plattformen. <strong>Die Namen der Bewertenden haben wir zur Wahrung ihrer Privatsphäre abgekürzt</strong>; die vollständigen Bewertungen sind auf Google und Cylex einsehbar. Die Gesamtzahl der eingeflossenen Bewertungen (10) und die Berechnungsweise (arithmetisches Mittel aller 10 Sternebewertungen) sind oben offengelegt — es handelt sich um sämtliche vorhandenen Bewertungen, positive wie negative, jeweils mit Datum auf der jeweiligen Plattform. Eine eigene Echtheitsprüfung nehmen wir nicht vor; die Prüfung der Echtheit übernehmen Google und Cylex.
     </div>
     <div class="testi-grid" role="region" aria-roledescription="carousel" aria-label="Kundenstimmen — echte Bewertungen">
 
