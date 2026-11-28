@@ -416,11 +416,12 @@
 
   /* ===== Bewertungssterne mit Teilfuellung (Ø 4,9 von 5) =====
      Der Wert ist der Durchschnitt aus den beiden Portal-Bewertungen
-     (Google 4,8 + Cylex 5,0). Er wird sichtbar als "Ø 4,9" ausgewiesen.
-     Alle fuenf Sterne tragen dieselbe Kontur (Text-Outline). Darueber
-     liegt eine Fuell-Ebene, die per background-clip:text nur bis 97,4%
-     der Zeilenbreite gefuellt wird: 4 volle Sterne + 90% des letzten
-     (4,9 von 5). Die Kontur der fuenf bleibt dadurch einheitlich. */
+     (Google 4,8 + Cylex 5,0) aus 10 Bewertungen. Er wird sichtbar als
+     "Ø 4,9" ausgewiesen. Alle fuenf Sterne tragen dieselbe Kontur
+     (Text-Outline). Darueber liegt eine Fuell-Ebene, die per
+     background-clip:text nur bis 80% der Zeilenbreite gefuellt wird:
+     4 volle Sterne + 80% des 5. Der fuellbare Anteil bleibt bewusst
+     unter 100%, damit die Anzeige nicht als Bestnote (5 Sterne) wirkt. */
   .stars-partial .stars-row { position: relative; display: inline-block; }
   .stars-partial .stars-outline {
     color: transparent;
@@ -428,9 +429,9 @@
   }
   .stars-partial .stars-fill {
     position: absolute; left: 0; top: 0;
-    /* 97,4% der Zeilenbreite = 4 volle Sterne + 90% des 5. Sterns
-       (4,9 von 5). Glyphenmasse im Browser vermessen. */
-    background: linear-gradient(90deg, var(--stars-fill, #fbfaf6) 0 97.4%, rgba(251,250,246,0) 97.4% 100%);
+    /* 80% der Zeilenbreite = 4 volle Sterne + 80% des 5. Sterns.
+       Glyphenmasse im Browser vermessen. */
+    background: linear-gradient(90deg, var(--stars-fill, #fbfaf6) 0 80%, rgba(251,250,246,0) 80% 100%);
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
   }
