@@ -6,6 +6,43 @@
    und -Footer für ein einheitliches Layout auf allen Seiten.
    ============================================================ */
 
+/* ============================================================
+   FALLBACK-TOKENS (Robustheit)
+   main.css wird vor brand.css geladen. Falls ein Browser noch eine
+   veraltete brand.css ausliefert (alter Service-Worker-Cache), fehlen
+   die semantischen Tokens — var(--wa) & Co. waeren dann ungueltig und
+   Elemente (WhatsApp-Button, Sterne, Links) blieben farblos. Diese
+   Werte greifen nur, wenn brand.css sie nicht selbst setzt; die
+   frische brand.css ueberschreibt sie anschliessend wieder.
+   ============================================================ */
+:root {
+  --link: #155839;
+  --link-hover: #0f4a2e;
+  --star: #8f6410;
+  --star-deep: #7d5a0d;
+  --verified: #17756b;
+  --wa: #0f6d33;
+  --wa-ink: #0f6d33;
+  --wa-icon: #25D366;
+  --teal-deep: #17756b;
+  --focus: #0b5f45;
+  --bg-inverse: #0e442c;
+  --ink-inverse: #d6e3da;
+  --error: #b3261e;
+  --error-bg: #fdecea;
+  --ok: #1b5e20;
+  --ok-bg: #e8f5e9;
+  --header-bg: rgba(251,250,246,.92);
+  --tint-primary: rgba(31,107,74,.12);
+  --tint-primary-strong: rgba(31,107,74,.12);
+  --tint-accent: rgba(63,191,181,.18);
+  --chip-bg: rgba(11,31,23,.08);
+  --brand-mark-a: #3fbfb5;
+  --brand-mark-b: #155839;
+  --badge-bg: #b45309;
+  --badge-ink: #ffffff;
+}
+
 /* =================== HEADER (modern, wie Startseite) =================== */
 .site-header {
   position: sticky; top: 0; z-index: 50;
@@ -177,9 +214,9 @@
     box-shadow: 0 4px 14px -6px rgba(11,31,23,.3);
     line-height: 1.1;
   }
-  .sticky-mobile-cta a.smcall { background: var(--primary); color: white; }
-  .sticky-mobile-cta a.smfest { background: var(--primary); color: white; }
-  .sticky-mobile-cta a.smwa { background: var(--wa); color: white; flex: 0 0 auto; padding: 14px 18px !important; }
+  .sticky-mobile-cta a.smcall { background: var(--primary, #1f6b4a); color: white; }
+  .sticky-mobile-cta a.smfest { background: var(--primary, #1f6b4a); color: white; }
+  .sticky-mobile-cta a.smwa { background: var(--wa, #0f6d33); color: white; flex: 0 0 auto; padding: 14px 18px !important; }
   .sticky-mobile-cta a svg { width: 20px !important; height: 20px !important; flex-shrink: 0; }
   .sticky-mobile-cta a:hover { transform: translateY(-1px); }
 }

@@ -17,12 +17,15 @@
 //     <img> JPEG): nur EIN Origin-Fetch, beide Requests bekommen
 //     dieselbe Response.
 
-const CACHE_VERSION = 'buzhala-v7';
+const CACHE_VERSION = 'buzhala-v8';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/brand.css',
+  '/brand.css?v=21',
+  '/main.css?v=23',
+  '/assets/css/ext-2click.css?v=2',
   '/impressum.html',
   '/datenschutz.html',
   '/cookies.html',
@@ -66,20 +69,29 @@ const PRECACHE_URLS = [
 const inflight = new Map();
 
 function cacheKeyFor(request) {
-  // URL ohne Query-String, ohne Range-Header. So teilen sich z.B.
-  // /foo.webp und /foo.jpg den Cache-Key nicht (verschiedene URLs),
-  // aber Range-Requests für dieselbe Datei landen im selben Cache-Slot.
+  // WICHTIG: Der Query-String BLEIBT erhalten. Ohne ihn landen
+  // /brand.css?v=19 und /brand.css?v=21 im selben Cache-Slot — das
+  // ?v=-Cache-Busting waere wirkungslos und Cache-First wuerde alte
+  // CSS-Dateien dauerhaft ausliefern (sichtbarer Fehler: Skip-Link
+  // sichtbar, WhatsApp-Button weiss).
   const url = new URL(request.url);
-  return url.origin + url.pathname;
+  return url.origin + url.pathname + url.search;
+}
+
+async function precache() {
+  const cache = await caches.open(CACHE_VERSION);
+  await Promise.all(
+    PRECACHE_URLS.map(async (url) => {
+      try {
+        const res = await fetch(url, { cache: 'reload' });
+        if (res && res.ok) await cache.put(url, res);
+      } catch (e) { /* einzelne Datei fehlt -> Rest trotzdem cacheln */ }
+    })
+  );
 }
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_VERSION)
-      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => null))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(precache().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -126,7 +138,8 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() =>
           caches
-            .match(request)
+            .open(CACHE_VERSION)
+            .then((c) => c.match(request))
             .then((cached) => cached || caches.match('/index.html'))
         )
     );
@@ -137,12 +150,37 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(handleStatic(request));
 });
 
+// CSS/JS werden im Hintergrund aktualisiert (Stale-While-Revalidate):
+// der Nutzer bekommt sofort die Version aus dem Cache, die neue kommt
+// beim naechsten Seitenaufruf.
+const REVALIDATE_DESTINATIONS = new Set(['style', 'script']);
+
+function revalidateInBackground(request, key) {
+  const bgKey = 'reval:' + key;
+  if (inflight.has(bgKey)) return;
+  const p = fetch(request, { cache: 'reload' })
+    .then((res) => {
+      if (res && res.ok) {
+        const clone = res.clone();
+        caches.open(CACHE_VERSION).then((c) => c.put(key, clone));
+      }
+    })
+    .catch(() => {})
+    .finally(() => inflight.delete(bgKey));
+  inflight.set(bgKey, p);
+}
+
 async function handleStatic(request) {
   const key = cacheKeyFor(request);
 
-  // 1) Cache-Lookup (URL als Key, Query + Range-Header ignoriert)
-  const cached = await caches.match(key);
-  if (cached) return cached;
+  // 1) Cache-Lookup — nur aus dem AKTUELLEN Cache (keine alten Versionen)
+  const cached = await caches.open(CACHE_VERSION).then((c) => c.match(key));
+  if (cached) {
+    if (REVALIDATE_DESTINATIONS.has(request.destination)) {
+      revalidateInBackground(request, key);
+    }
+    return cached;
+  }
 
   // 2) In-Flight-Dedup: laeuft schon ein Fetch fuer diese URL?
   if (inflight.has(key)) {
