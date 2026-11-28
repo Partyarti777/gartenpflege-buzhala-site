@@ -75,7 +75,10 @@ export default {
       });
     }
 
-    // Rate-Limit (nur wenn KV gebunden)
+    // Rate-Limit per IP (optional): greift nur, wenn das KV-Namespace
+    // RATE_LIMIT gebunden ist (siehe wrangler.toml). Ist es NICHT gebunden,
+    // wird keine IP gespeichert — die Datenschutzerklaerung beschreibt dann
+    // nur den Honeypot-Spam-Schutz (Stand 28.11.2026).
     if (env.RATE_LIMIT) {
       const ok = await checkRateLimit(request, env);
       if (!ok) {
