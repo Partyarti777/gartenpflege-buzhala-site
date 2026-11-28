@@ -2497,6 +2497,10 @@
             <span><span class="consent-required" aria-hidden="true">*</span> Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. Keine Weitergabe an Dritte, kein Newsletter. <span id="consent-help" class="consent-help">Pflichtfeld.</span></span>
           </label>
         </div>
+        <!-- Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO): Zeitpunkt der Einwilligung
+             + Version der Datenschutzerklaerung. Wird serverseitig mitprotokolliert. -->
+        <input type="hidden" name="consent-timestamp" id="consent-timestamp" value="" />
+        <input type="hidden" name="consent-version" id="consent-version" value="2026-11-29" />
 
         <button type="submit" id="contact-submit">Anfrage senden — kostenlos &amp; unverbindlich</button>
         <p class="form-note">Wir nutzen Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Details zur Speicherdauer und zu Ihren Rechten finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
@@ -2665,6 +2669,18 @@
   var submitBtn = form.querySelector("button[type=submit], button:not([type])");
   var WORKER_URL = "https://buzhala-contact.buzhala-contact-worker.workers.dev/";
 
+  // Zeitpunkt der Einwilligung festhalten, sobald die Checkbox gesetzt wird
+  var consentBox = document.getElementById("consent-datenschutz");
+  var consentTsField = document.getElementById("consent-timestamp");
+  if (consentBox && consentTsField) {
+    consentBox.addEventListener("change", function(){
+      if (consentBox.checked && !consentTsField.value) {
+        consentTsField.value = new Date().toISOString();
+      }
+      if (!consentBox.checked) { consentTsField.value = ""; }
+    });
+  }
+
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var firstInvalid = null;
@@ -2704,6 +2720,10 @@
     }
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Wird gesendet …"; }
     status.hidden = true;
+    // Zeitpunkt der Einwilligung mitschicken (Art. 7 Abs. 1 DSGVO) — wird beim
+    // Setzen der Checkbox gesetzt, sonst als Absendezeitpunkt nachgetragen.
+    var tsField = document.getElementById("consent-timestamp");
+    if (tsField && !tsField.value) { tsField.value = new Date().toISOString(); }
     var formData = new FormData(form);
     fetch(WORKER_URL, {
       method: "POST",

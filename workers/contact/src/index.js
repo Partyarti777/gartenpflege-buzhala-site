@@ -123,6 +123,17 @@ export default {
     const topic = (form.get('topic') || '').toString().trim();
     const message = (form.get('message') || '').toString().trim();
 
+    // Einwilligungs-Nachweis (Art. 7 Abs. 1 DSGVO): Das Frontend schickt den
+    // Zeitpunkt der Einwilligung und die Version der Datenschutzerklaerung mit.
+    // Ohne Zeitpunkt laeuft die Anfrage trotzdem (die Einwilligungspruefung oben
+    // bleibt massgeblich) — dann wird der Nachweis als "unbekannt" markiert.
+    const consentTs = (form.get('consent-timestamp') || '').toString().trim();
+    const consentVersion = (form.get('consent-version') || '').toString().trim().slice(0, 40);
+    const consentDate = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(consentTs)
+      ? new Date(consentTs).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })
+      : 'unbekannt (Formular ohne Zeitstempel)';
+    const consentProof = `${consentDate} · Datenschutzerklärung Version ${consentVersion || 'unbekannt'}`;
+
     // Validation
     if (!name || name.length < 2 || name.length > 100) {
       return new Response(JSON.stringify({ error: 'invalid_name' }), {
@@ -160,6 +171,7 @@ export default {
         <tr><td style="padding:6px 12px;background:#f3efe2;"><strong>Telefon</strong></td><td style="padding:6px 12px;"><a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a></td></tr>
         ${email ? `<tr><td style="padding:6px 12px;background:#f3efe2;"><strong>E-Mail</strong></td><td style="padding:6px 12px;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>` : ''}
         ${topic ? `<tr><td style="padding:6px 12px;background:#f3efe2;"><strong>Worum geht es</strong></td><td style="padding:6px 12px;">${escapeHtml(topic)}</td></tr>` : ''}
+        <tr><td style="padding:6px 12px;background:#f3efe2;"><strong>Einwilligung (Nachweis Art. 7 Abs. 1 DSGVO)</strong></td><td style="padding:6px 12px;">${escapeHtml(consentProof)}</td></tr>
         <tr><td style="padding:6px 12px;background:#f3efe2;vertical-align:top;"><strong>Nachricht</strong></td><td style="padding:6px 12px;white-space:pre-wrap;">${escapeHtml(message)}</td></tr>
       </table>
       <hr>
@@ -176,6 +188,7 @@ Neue Kontaktanfrage
 Name:     ${name}
 Telefon:  ${phone}
 ${email ? `E-Mail:   ${email}\n` : ''}${topic ? `Worum:    ${topic}\n` : ''}
+Einwilligung (Nachweis Art. 7 Abs. 1 DSGVO): ${consentProof}
 
 Nachricht:
 ${message}
@@ -214,6 +227,69 @@ Land: ${request.cf?.country || 'unknown'}
       }
       const result = await mailRes.json();
       console.log('Mail sent via Resend, id:', result.id);
+
+      // Bestaetigungsmail an die anfragende Person: Bestaetigung des Eingangs
+      // und Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO). Ein Fehler hier
+      // darf die Anfrage NICHT fehlschlagen — die interne Mail ist bereits raus.
+      let confirmationSent = false;
+      if (email) {
+        try {
+          const confHtml = `
+          <h2>Vielen Dank für Ihre Anfrage</h2>
+          <p>Hallo ${escapeHtml(name)},</p>
+          <p>wir haben Ihre Anfrage am ${escapeHtml(consentDate)} erhalten und melden uns
+          so bald wie möglich bei Ihnen — in der Regel innerhalb von 1–2 Werktagen,
+          bei dringenden Anfragen gerne auch telefonisch.</p>
+          <p style="color:#666;font-size:0.9em;">
+            Ihre Einwilligung in die Verarbeitung Ihrer Angaben wurde am
+            ${escapeHtml(consentDate)} erteilt (Datenschutzerklärung, Version ${escapeHtml(consentVersion || 'unbekannt')}).
+            Sie können Ihre Einwilligung jederzeit per E-Mail widerrufen.
+          </p>
+          <p style="color:#666;font-size:0.9em;">
+            Gartenpflege &amp; Service Buzhala · Fatmir Buzhala<br>
+            Miltenberger Str. 14 · 97900 Külsheim-Hundheim<br>
+            Telefon: 01573 4405927 · 09345 927534
+          </p>
+        `;
+          const confText = `
+Vielen Dank für Ihre Anfrage.
+
+Hallo ${name},
+
+wir haben Ihre Anfrage am ${consentDate} erhalten und melden uns so bald wie möglich bei Ihnen — in der Regel innerhalb von 1-2 Werktagen, bei dringenden Anfragen gerne auch telefonisch.
+
+Ihre Einwilligung in die Verarbeitung Ihrer Angaben wurde am ${consentDate} erteilt (Datenschutzerklärung, Version ${consentVersion || 'unbekannt'}). Sie können Ihre Einwilligung jederzeit per E-Mail widerrufen.
+
+Gartenpflege & Service Buzhala · Fatmir Buzhala
+Miltenberger Str. 14 · 97900 Külsheim-Hundheim
+Telefon: 01573 4405927 · 09345 927534
+        `;
+          const confRes = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              'Authorization': 'Bearer ' + env.RESEND_API_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              from: env.FROM_EMAIL,
+              to: [email],
+              reply_to: env.REPLY_TO || env.DESTINATION_EMAIL,
+              subject: 'Ihre Anfrage bei Gartenpflege & Service Buzhala',
+              text: confText,
+              html: confHtml
+            })
+          });
+          if (confRes.ok) {
+            const confResult = await confRes.json();
+            confirmationSent = true;
+            console.log('Confirmation mail sent via Resend, id:', confResult.id);
+          } else {
+            console.error('Confirmation mail failed:', confRes.status, await confRes.text());
+          }
+        } catch (e) {
+          console.error('Confirmation mail exception:', e.message);
+        }
+      }
     } catch (e) {
       console.error(`Resend exception: ${e.message}`);
       return new Response(
