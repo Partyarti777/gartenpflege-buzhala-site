@@ -133,6 +133,8 @@ export default {
       ? new Date(consentTs).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })
       : 'unbekannt (Formular ohne Zeitstempel)';
     const consentProof = `${consentDate} · Datenschutzerklärung Version ${consentVersion || 'unbekannt'}`;
+    // Server-seitiger Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO) im Log.
+    console.log('Einwilligungsnachweis:', consentProof);
 
     // Validation
     if (!name || name.length < 2 || name.length > 100) {
