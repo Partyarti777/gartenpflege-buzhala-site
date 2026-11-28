@@ -417,30 +417,31 @@
   /* ===== Bewertungssterne mit Teilfuellung (Ø 4,9 von 5) =====
      Der Wert ist der Durchschnitt aus den beiden Portal-Bewertungen
      (Google 4,8 + Cylex 5,0) aus 10 Bewertungen. Er wird sichtbar als
-     "Ø 4,9" ausgewiesen. Alle fuenf Sterne tragen dieselbe Kontur
-     (Text-Outline). Darueber liegt eine Fuell-Ebene, die per
-     background-clip:text nur bis 80% der Zeilenbreite gefuellt wird:
-     4 volle Sterne + 80% des 5. Der fuellbare Anteil bleibt bewusst
-     unter 100%, damit die Anzeige nicht als Bestnote (5 Sterne) wirkt. */
-  .stars-partial .stars-row { position: relative; display: inline-block; }
-  .stars-partial .stars-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--stars-empty, rgba(251,250,246,.65));
+     "Ø 4,9" ausgewiesen.
+     Fuellung: 4 volle Sterne + der 5. Stern zu 80 % gefuellt.
+     Der fuellbare Anteil bleibt bewusst unter 100 %, damit die Anzeige
+     nicht als Bestnote (5 volle Sterne) wirkt (BGH I ZR 143/23).
+     Jeder Stern ist ein eigener span: der 5. bekommt eine
+    .clip- Ebene (width 80 %, overflow hidden) ueber dem leeren Stern. */
+  .stars-partial .stars-row { display: inline-flex; align-items: baseline; gap: .04em; }
+  .stars-partial .star {
+    position: relative;
+    display: inline-block;
+    color: var(--stars-empty, rgba(11,31,23,.42));
   }
-  .stars-partial .stars-fill {
+  .stars-partial .star.on { color: var(--stars-fill, #fbfaf6); }
+  .stars-partial .star.part::after {
+    content: "★";
     position: absolute; left: 0; top: 0;
-    /* 80% der Zeilenbreite = 4 volle Sterne + 80% des 5. Sterns.
-       Glyphenmasse im Browser vermessen. */
-    background: linear-gradient(90deg, var(--stars-fill, #fbfaf6) 0 80%, rgba(251,250,246,0) 80% 100%);
-    -webkit-background-clip: text; background-clip: text;
-    color: transparent;
+    width: 80%; overflow: hidden;
+    color: var(--stars-fill, #fbfaf6);
   }
-  .hero.hero-with-video .stars { --stars-fill: #fbfaf6; --stars-empty: rgba(251,250,246,.65); }
+  .hero.hero-with-video .stars { --stars-fill: #fbfaf6; --stars-empty: rgba(251,250,246,.62); }
 
   /* Bewertungssterne im Bewertungs-Header (heller Hintergrund):
      gleiche Teilfuellung wie im Hero, aber mit dunkler Kontur und goldener
-     Fuellung — 4 volle Sterne + 90 % des 5. (Ø 4,9), KEINE Bestnote. */
-  .rating-num .stars-partial { --stars-fill: var(--star); --stars-empty: rgba(11,31,23,.32); font-size: 1.5rem; vertical-align: .06em; }
+     Fuellung — 4 volle Sterne + 80 % des 5. (Ø 4,9), KEINE Bestnote. */
+  .rating-num .stars-partial { --stars-fill: var(--star); --stars-empty: rgba(11,31,23,.42); font-size: 1.5rem; vertical-align: .06em; }
   .rating-num .stars-partial .stars-row { line-height: 1; }
 
   /* Stylized garden illustrations (pure CSS) */
@@ -1900,7 +1901,7 @@
             <span class="lbl">Jahre Berufserfahrung</span>
           </div>
           <div class="hero-meta-item">
-            <span class="num stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus Google 4,8 und Cylex 5,0"><span class="stars-row"><span class="stars-outline" aria-hidden="true">★★★★★</span><span class="stars-fill" aria-hidden="true">★★★★★</span></span></span>
+            <span class="num stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus Google 4,8 und Cylex 5,0"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span>
             <span class="lbl">Ø 4,9 ★ — Durchschnitt aus 10 Bewertungen (Google 4,8 · Cylex 5,0)</span>
           </div>
           <div class="hero-meta-item">
@@ -2046,12 +2047,14 @@
     </div>
     <div class="testi-head">
   <div class="rating-combined">
-    <div class="rating-num">4,9 <span class="stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus 10 Bewertungen (6 Google, 4 Cylex)"><span class="stars-row"><span class="stars-outline" aria-hidden="true">★★★★★</span><span class="stars-fill" aria-hidden="true">★★★★★</span></span></span></div>
-    <div class="rating-label">Ø 4,9 ★ — Durchschnitt aus 10 Bewertungen (6 Google, 4 Cylex) — Originaltexte 1:1 von den jeweiligen Plattformen</div>
+    <div class="rating-num">Ø 4,9 <span class="stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus 10 Bewertungen (6 Google, 4 Cylex)"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span></div>
+    <div class="rating-label">Durchschnitt aus 10 Bewertungen (6 Google, 4 Cylex)</div>
   </div>
 </div>
 <div class="testi-summary">
-      <strong>Echte Bewertungen</strong> aus Google (4,8 ⭐) und Cylex (5,0 ⭐) — die Bewertungstexte stammen 1:1 von den Original-Plattformen. <strong>Die Namen der Bewertenden haben wir zur Wahrung ihrer Privatsphäre abgekürzt</strong>; die vollständigen Bewertungen sind auf Google und Cylex einsehbar. Die Gesamtzahl der eingeflossenen Bewertungen (10) und die Berechnungsweise (arithmetisches Mittel aller 10 Sternebewertungen) sind oben offengelegt — es handelt sich um sämtliche vorhandenen Bewertungen, positive wie negative, jeweils mit Datum auf der jeweiligen Plattform. Eine eigene Echtheitsprüfung nehmen wir nicht vor; die Prüfung der Echtheit übernehmen Google und Cylex.
+      <strong>Echte Bewertungen</strong> von Google (4,8 ⭐) und Cylex (5,0 ⭐) — Originaltexte 1:1, Namen gekürzt.
+      <strong>Ø 4,9</strong> ist das arithmetische Mittel aller 10 Sternebewertungen (Zeitraum: siehe Datum je Bewertung);
+      die Echtheit prüfen Google und Cylex.
     </div>
     <div class="testi-grid" role="region" aria-roledescription="carousel" aria-label="Kundenstimmen — echte Bewertungen">
 
