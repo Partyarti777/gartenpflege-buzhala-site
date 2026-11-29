@@ -336,17 +336,35 @@ p { margin: 0 0 1em; }
   font-size: 1.1rem; margin: 0 0 6px;
   color: var(--link);
 }
+/* Kategorie-Kopfzeile: Titel links, Status-Chip rechts, KEIN farbiger
+   Vollflächen-Badge (war teal-on-teal und damit unlesbar). Der Chip traegt
+   die helle Variante, der Titel die dunkle. padding-right reserviert Platz
+   fuer den absoluten Toggle (Statistik-Kategorie). */
 .cookie-category .cat-meta {
-  display: inline-block;
-  font-size: .8125rem; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .06em;
-  background: var(--teal-deep);
-  color: white;
-  padding: 3px 10px;
-  border-radius: 4px;
-  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: .8125rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  background: transparent;
+  color: var(--ink);
+  padding: 0 72px 0 0;
+  border-radius: 0;
+  margin-bottom: 6px;
 }
-.cookie-category.required .cat-meta { background: var(--badge-bg); color: var(--badge-ink); }
+.cookie-category.required .cat-meta { background: transparent; color: var(--ink); padding-right: 0; }
+.cookie-category .cat-meta strong { font-size: 1.0625rem; color: var(--ink); }
+.cookie-category .cat-meta span {
+  font-size: .8125rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--chip-bg);
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
 .cookie-category p { margin-bottom: 10px; }
 .cookie-category p:last-child { margin-bottom: 0; }
 .cookie-provider {
