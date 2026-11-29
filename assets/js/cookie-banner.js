@@ -54,7 +54,7 @@
     '        <input type="checkbox" id="cookie-statistics" />',
     '        <span class="slider"></span>',
     '      </label>',
-    '      <div class="cat-meta"><strong>Statistik</strong><span>Reichweiten- und Klickmessung ohne Cookies, nur mit Einwilligung</span></div>',
+    '      <div class="cat-meta"><strong>Statistik</strong><span>nur mit Einwilligung</span></div>',
     '      <p>Hilft uns zu verstehen, wie Besucher mit der Website interagieren, durch Erfassung von Seitenaufrufen (Cloudflare Web Analytics) und Klicks auf die mobilen Kontakt-Buttons. Ohne Cookies, ohne Nutzerprofile, ohne Profilbildung. Wird erst nach Ihrer Einwilligung geladen — beim Deaktivieren wird die Seite einmal neu geladen, damit keine Messdaten mehr gesendet werden.</p>',
     '    </div>',
     '    <div class="cookie-settings-actions">',

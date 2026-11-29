@@ -403,7 +403,7 @@ body.has-cookie-banner { padding-bottom: 200px; }
 .cookie-settings-modal[hidden] { display: none; }
 .cookie-settings-card {
   background: var(--bg-card); border-radius: 20px; padding: 32px;
-  max-width: 520px; width: 100%;
+  max-width: 680px; width: 100%;
   box-shadow: 0 32px 80px -16px rgba(11,31,23,.4);
   color: var(--ink);
 }
@@ -475,6 +475,9 @@ body.has-cookie-banner { padding-bottom: 200px; }
    am viewport-fixierten Modal vorbei-fliegt). brand.css hat
    diesen Wert nicht gesetzt — hier zentral nachziehen. */
 .cookie-category { position: relative; }
+/* Sicherheitsabstand: das absolute Toggle (oben rechts) darf nie ueber dem
+   Kategorie-Badge bzw. dessen Text stehen. */
+.cookie-category .cat-meta { margin-right: 64px; }
 /* Toggle */
 .cookie-toggle { position: absolute; top: 16px; right: 16px; display: inline-block; width: 48px; height: 26px; }
 .cookie-toggle input { opacity: 0; width: 0; height: 0; }
