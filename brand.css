@@ -385,43 +385,52 @@ p { margin: 0 0 1em; }
   color: var(--link);
 }
 
-/* =================== FOOTER (Subpages, vereinfacht) =================== */
+/* =================== FOOTER (Subpages) ===================
+   Werte bewusst identisch zu main.css — brand.css wird zuletzt geladen
+   und würde sonst ein eigenes, engeres Grid erzwingen. */
 .site-footer {
   background: var(--bg-inverse);
   color: var(--ink-inverse);
-  padding: 40px 0 24px;
-  font-size: .92rem;
+  padding: 70px 0 32px;
 }
-.site-footer a { color: var(--ink-inverse); text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); }
-.site-footer a:hover { color: var(--link-hover); }
+.site-footer a { color: var(--ink-inverse); opacity: .9; transition: color .15s; }
+.site-footer a:hover { color: var(--turquoise); text-decoration: none; }
+/* Wichtig: Die 3 Spalten liegen in .footer-grid (siehe partials.js / main.css).
+   .wrap darf KEIN eigenes Grid sein, sonst landet .footer-grid nur in Spalte 1
+   und der Footer wird auf Unterseiten zusammengepresst. */
 .site-footer .wrap {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 36px;
+  display: block;
 }
 .site-footer h5 {
   color: var(--ink-inverse);
-  font-family: 'Poppins', sans-serif;
-  font-size: .95rem;
-  margin: 0 0 12px;
-  letter-spacing: .04em;
+  font-size: 0.8125rem;
   text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
 }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
-.site-footer li { margin-bottom: 6px; }
+.site-footer li { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.5; }
+.site-footer ul.hours li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.site-footer ul.hours li:last-child { border-bottom: 0; }
+.site-footer ul.hours li span:first-child { font-weight: 600; flex-shrink: 0; }
 .site-footer .meta { color: var(--ink-inverse); font-size: .8125rem; opacity: .8; margin-top: 12px; }
 .site-footer .footer-bottom {
-  grid-column: 1 / -1;
   border-top: 1px solid rgba(255,255,255,.12);
-  padding-top: 16px; margin-top: 16px;
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  font-size: .8125rem; color: var(--ink-inverse); opacity: .8;
+  padding-top: 28px; margin-top: 28px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  font-size: .8125rem; color: var(--ink-inverse); opacity: .85;
 }
 .site-footer .footer-bottom a { color: var(--ink-inverse); text-decoration: none; }
 .site-footer .footer-bottom a:hover { color: var(--turquoise); }
 
-@media (max-width: 720px) {
-  .site-footer .wrap { grid-template-columns: 1fr; gap: 28px; }
+/* Mobil: .footer-grid einspaltig (identisch zur Startseite) */
+@media (max-width: 960px) {
+  .site-footer .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+@media (max-width: 540px) {
+  .site-footer .footer-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 
 /* ============================================================
