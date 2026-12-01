@@ -36,13 +36,6 @@
       text: 'Beim Öffnen von Google Maps werden Ihre IP-Adresse und ggf. Standortdaten an Google Ireland Ltd. übertragen. Auf Smartphones wird die Google-Maps-App geöffnet.',
       cta: 'Google Maps öffnen'
     },
-    cylex: {
-      name: 'Cylex',
-      icon: '📒',
-      color: '#f47b00',
-      text: 'Beim Besuch unserer Cylex-Seite werden Daten an Cylex (sector9 GmbH, Bremen) übertragen (IP-Adresse, Browser-Informationen).',
-      cta: 'Cylex öffnen'
-    }
   };
 
   function getConsent() {

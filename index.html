@@ -19,7 +19,7 @@
      V3 (61 chars):           Gartenpflege Külsheim ✓ Festpreis · 4,8★ Google · MTK
      3 Description-Varianten (150-160 chars) als HTML-Kommentare in meta-tags-auditor-output.html -->
 <title>Gartenpflege Külsheim ★ 4,8 bei Google · Festpreis & 25J. Erfahrung</title>
-<meta name="description" content="Ihr Experte für Gartenpflege in Külsheim & Main-Tauber-Kreis. 4,8 ★ bei Google und 5,0 ★ bei Cylex — Originalbewertungen unserer Kunden. Verbindliches Festpreis-Angebot. Vor-Ort-Beratung kostenlos — jetzt Termin sichern!" />
+<meta name="description" content="Ihr Experte für Gartenpflege in Külsheim & Main-Tauber-Kreis. 4,8 ★ Google-Bewertung — Originalbewertungen unserer Kunden. Verbindliches Festpreis-Angebot. Vor-Ort-Beratung kostenlos — jetzt Termin sichern!" />
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
 <meta name="author" content="Fatmir Buzhala, Gartenpflege Buzhala" />
 <link rel="canonical" href="https://www.gartenpflegeservicebuzhala.de/" />
@@ -27,7 +27,7 @@
 
 <!-- ===== Open Graph ===== -->
 <meta property="og:title" content="Gartenpflege Külsheim ★ 4,8 bei Google · Festpreis & 25J. Erfahrung" />
-<meta property="og:description" content="Ihr Experte für Gartenpflege in Külsheim & Main-Tauber-Kreis. 4,8 ★ bei Google und 5,0 ★ bei Cylex — Originalbewertungen unserer Kunden. Verbindliches Festpreis-Angebot. Vor-Ort-Beratung kostenlos — jetzt Termin sichern!" />
+<meta property="og:description" content="Ihr Experte für Gartenpflege in Külsheim & Main-Tauber-Kreis. 4,8 ★ Google-Bewertung — Originalbewertungen unserer Kunden. Verbindliches Festpreis-Angebot. Vor-Ort-Beratung kostenlos — jetzt Termin sichern!" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="de_DE" />
 <meta property="og:url" content="https://www.gartenpflegeservicebuzhala.de/" />
@@ -42,7 +42,7 @@
 <!-- ===== Twitter / X Card ===== -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Gartenpflege Külsheim ★ 4,8 bei Google · Festpreis & 25J. Erfahrung" />
-<meta name="twitter:description" content="Heckenschnitt, Rollrasen & Pflasterarbeiten zum Festpreis. 25J. Erfahrung. Originalbewertungen · 4,8 ★ Google, 5,0 ★ Cylex. Jetzt Vor-Ort-Beratung anfordern ☎ 09345 927534." />
+<meta name="twitter:description" content="Heckenschnitt, Rollrasen & Pflasterarbeiten zum Festpreis. 25J. Erfahrung. Originalbewertungen · 4,8 ★ Google. Jetzt Vor-Ort-Beratung anfordern ☎ 09345 927534." />
 <meta name="twitter:image" content="https://www.gartenpflegeservicebuzhala.de/og-image-1200x630.jpg" />
 <meta name="twitter:image:alt" content="Gartenpflege Buzhala — 4,8 Sterne bei Google, Heckenschnitt und Rollrasen in Külsheim" />
 <meta name="geo.region" content="DE-BW" />
@@ -414,10 +414,9 @@
   .hero-meta-item .lbl { font-size: 0.85rem; color: var(--ink-soft); }
   .stars { color: var(--accent); letter-spacing: 0.02em; }
 
-  /* ===== Bewertungssterne mit Teilfuellung (Ø 4,9 von 5) =====
-     Der Wert ist der Durchschnitt aus den beiden Portal-Bewertungen
-     (Google 4,8 + Cylex 5,0) aus den 9 angezeigten Bewertungen. Er wird sichtbar als
-     "Ø 4,9" ausgewiesen.
+  /* ===== Bewertungssterne mit Teilfuellung (4,8 von 5) =====
+     Der Wert ist die Google-Bewertung unseres Betriebs (4,8 von 5 Sternen).
+     Fuellung: 4 volle Sterne + der 5. Stern zu 80 % gefuellt (= 4,8).
      Fuellung: 4 volle Sterne + der 5. Stern zu 80 % gefuellt.
      Der fuellbare Anteil bleibt bewusst unter 100 %, damit die Anzeige
      nicht als Bestnote (5 volle Sterne) wirkt (BGH I ZR 143/23).
@@ -440,7 +439,7 @@
 
   /* Bewertungssterne im Bewertungs-Header (heller Hintergrund):
      gleiche Teilfuellung wie im Hero, aber mit dunkler Kontur und goldener
-     Fuellung — 4 volle Sterne + 80 % des 5. (Ø 4,9), KEINE Bestnote. */
+     Fuellung — 4 volle Sterne + 80 % des 5. (4,8), KEINE Bestnote. */
   .rating-num .stars-partial { --stars-fill: var(--star); --stars-empty: rgba(11,31,23,.42); font-size: 1.5rem; vertical-align: .06em; }
   .rating-num .stars-partial .stars-row { line-height: 1; }
 
@@ -901,26 +900,6 @@
   }
   .google-rating .meta { font-size: 0.85rem; color: var(--ink-soft); }
   .google-rating .stars { color: var(--star); font-size: 1.1875rem; }
-  .cylex-rating {
-    display: flex; align-items: center; gap: 12px;
-    background: var(--bg-card);
-    padding: 18px 24px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--line);
-    min-height: 84px;
-    min-width: 320px;
-    flex: 1 1 340px;
-    max-width: 440px;
-  }
-  .cylex-badge { background: #4a5e57; color: white; }
-  .cylex-rating .stars { color: var(--star); font-size: 1.1875rem; letter-spacing: 0.04em; } /* gleich wie google */
-  .cylex-rating .meta { font-size: 0.85rem; color: var(--ink-soft); } /* gleich wie google */
-  .cylex-rating .num {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.6rem; font-weight: 700;
-    color: var(--ink); line-height: 1;
-  }
   .testi-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-bottom: 16px; }
   .testi-platform {
     display: inline-flex; align-items: center; gap: 10px;
@@ -985,7 +964,6 @@
   .testi-card.testi-link::after { content: "↗"; position: absolute; top: 12px; right: 14px; font-size: 0.95rem; color: rgba(11,31,23,.4); }
   .testi-card { position: relative; }
   .testi-text { font-size: 0.92rem; line-height: 1.55; }
-  @media (max-width: 560px) { .testi-head { flex-direction: column; gap: 12px; } .cylex-rating { margin-left: 0; } }
   .testi-card {
     background: var(--bg-card);
     padding: 28px;
@@ -1758,7 +1736,7 @@
     .hero-meta-item .label { font-size: 0.8125rem; }
     .contact-form .row { grid-template-columns: 1fr; }
     .area-grid { grid-template-columns: 1fr; gap: 14px; }
-    /* .about-visual: shrunk to fit the cylex logo; no aspect-ratio override needed */
+    /* .about-visual: Logo-Container, kein aspect-ratio-Override noetig */
     .contact-grid { grid-template-columns: 1fr; gap: 20px; }
     .contact-card, .contact-form { padding: 22px 18px; }
     .contact-card h3 { font-size: 1.05rem; }
@@ -1904,8 +1882,8 @@
             <span class="lbl">Jahre Berufserfahrung</span>
           </div>
           <div class="hero-meta-item">
-            <span class="num stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus Google 4,8 und Cylex 5,0"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span>
-            <span class="lbl">Ø 4,9 ★ — Durchschnitt aus den 9 angezeigten Bewertungen (6 Google · 3 Cylex)</span>
+            <span class="num stars stars-partial" role="img" aria-label="Bewertung: 4,8 von 5 Sternen — Google-Bewertung unseres Betriebs"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span>
+            <span class="lbl">4,8 ★ Google-Bewertung</span>
           </div>
           <div class="hero-meta-item">
             <span class="num">✓</span>
@@ -2041,165 +2019,10 @@
       <span class="eyebrow"><span class="dot"></span> Kundenstimmen</span>
       <h2>Was Kunden aus der Region sagen.</h2>
     </div>
-    <div class="testi-head">
-  <div class="rating-combined">
-    <div class="rating-num">Ø 4,9 <span class="stars stars-partial" role="img" aria-label="Bewertung: Ø 4,9 von 5 Sternen — Durchschnitt aus den 9 auf dieser Seite angezeigten Bewertungen (6 Google, 3 Cylex)"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span></div>
-    <div class="rating-label">Durchschnitt aus den 9 auf dieser Seite angezeigten Bewertungen (6 Google, 3 Cylex)</div>
-  </div>
-</div>
-<div class="testi-summary">
-      <strong>Originalbewertungen</strong> von Google (4,8 ⭐) und Cylex (5,0 ⭐) — Originaltexte 1:1, Namen gekürzt.
-      <strong>Ø 4,9</strong> ist das arithmetische Mittel der 9 auf dieser Seite angezeigten Bewertungen (Zeitraum: siehe Datum je Bewertung);
-      <strong>Echtheitskontrolle:</strong> Die Bewertungen stammen unverändert von den Portalen Google und Cylex, bei denen sie abgegeben wurden. Wir veröffentlichen ausschließlich Bewertungen, die dort für unseren Betrieb hinterlegt sind, und fordern keine Bewertungen an. Eine eigene Prüfung, ob eine bewertende Person tatsächlich Kunde war, nehmen wir nicht vor — diese Prüfung obliegt den Portalbetreibern, nicht uns.
-    </div>
-    <div class="testi-grid" role="region" aria-roledescription="carousel" aria-label="Kundenstimmen — Originalbewertungen von Google und Cylex">
-
-      <!-- 1. Google-Bewertung (Name abgekürzt) -->
-      <article class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">„Sehr professionell, wissen was sie tun 👌. Auch sehr freundlich und sehr schnell. Sie haben auch alles super sauber gemacht und auch alles aber wirklich ALLES mitgenommen. Kann ich nur weiter empfehlen 🪴🌳👍🏻"</p>
-        <div class="testi-author">
-          <div class="testi-avatar">DG</div>
-          <div class="testi-meta">
-            <strong>D. G.</strong>
-            <span>Bewertung auf Google</span>
-            <span class="verified">✓ Originaltext · vor 4 Jahren</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2. Google-Bewertung (Name abgekürzt) -->
-      <article class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">„Firma Buzhala hat bei uns vor 3 Wochen Rollrasen verlegt, immer freundlich, immer pünktlich und vor allem tolles Ergebnis! Immer wieder!"</p>
-        <div class="testi-author">
-          <div class="testi-avatar">DL</div>
-          <div class="testi-meta">
-            <strong>D. L.</strong>
-            <span>Bewertung auf Google</span>
-            <span class="verified">✓ Originaltext · vor 5 Jahren</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. Google-Bewertung (Kürzel) — 4 Sterne, Grund für den 4,8-Schnitt -->
-      <article class="testi-card honest">
-        <div class="testi-stars">★★★★☆</div>
-        <p class="testi-text">„Netter und gut arbeitender Kleinunternehmer."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">K</div>
-          <div class="testi-meta">
-            <strong>K.</strong>
-            <span>Bewertung auf Google</span>
-            <span class="verified">✓ Originaltext · vor 2 Jahren</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 4. Google-Bewertung (Name abgekürzt) -->
-      <article class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">„Alles super, immer gerne ⭐⭐⭐⭐⭐"</p>
-        <div class="testi-author">
-          <div class="testi-avatar">CM</div>
-          <div class="testi-meta">
-            <strong>C. M.</strong>
-            <span>Bewertung auf Google</span>
-            <span class="verified">✓ Originaltext · vor 4 Jahren</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 5. Google-Bewertung (Name abgekürzt) -->
-      <article class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">„Sehr Gut."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">JB</div>
-          <div class="testi-meta">
-            <strong>J. B.</strong>
-            <span>Bewertung auf Google</span>
-            <span class="verified">✓ Originaltext · vor 3 Jahren</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 6. Google-Bewertung (Anzeigename abgekürzt) -->
-      <article class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">„Positiv: Ansprechbarkeit, Pünktlichkeit, Qualität, Professionalität, Wert."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">S</div>
-          <div class="testi-meta">
-            <strong>S.</strong>
-            <span>Bewertung auf Google</span>
-            <span class="verified">✓ Originaltext · vor 3 Jahren</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ========== CYLEX-BEWERTUNGEN (3) ========== -->
-
-      <!-- 7. Cylex-Bewertung (Name abgekürzt) -->
-      <article class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">„Im letzten Jahr mit Hebebühne Ahorn zurück geschnitten, altes Gartengelände eingeebnet, dabei Rabatten und Wurzelstöcke ausgegraben, Gelände neu eingesät — alles sauber entsorgt. Dieses Jahr Rasen und Hecke geschnitten, Vorgarten ausgegrast, Büsche zurück geschnitten und Rindenmulch aufgebracht. Saubere Arbeit — sehr zufrieden, kann Fa. Buzhala zu 100% weiterempfehlen."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">KB</div>
-          <div class="testi-meta">
-            <strong>K. B.</strong>
-            <span>Bewertung auf Cylex</span>
-            <span class="verified">✓ Originaltext · August 2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 8. Cylex-Bewertung (Name abgekürzt) -->
-      <article class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">„Es wird sehr gründlich und auch flink gearbeitet. Einmal in die notwendigen Arbeiten eingewiesen läuft es wie automatisch! Auch korrekte Entsorgung der Gartenabfälle wird gewissenhaft und selbstredend übernommen. Alles wird ‚besenrein‘ hinterlassen. Eine Gartenpflege wie man sie sich im Idealfall vorstellt — und hier real ist!"</p>
-        <div class="testi-author">
-          <div class="testi-avatar">HE</div>
-          <div class="testi-meta">
-            <strong>H. E.</strong>
-            <span>Bewertung auf Cylex</span>
-            <span class="verified">✓ Originaltext · Februar 2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 9. Cylex-Bewertung (Namen abgekürzt) -->
-      <article class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">„Der Chef mit seinen zwei Neffen hat heute bei uns Hecken geschnitten und gekürzt. Sehr freundlich, pünktlich, schnelle und saubere Arbeit und allen Abfall weggeräumt. Hier stimmt auch Preis-Leistungsverhältnis, sehr zu empfehlen. Wir werden uns bei Bedarf immer wieder an diese Firma wenden, vor allem, weil sie keine lange Anfahrt haben."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">HW</div>
-          <div class="testi-meta">
-            <strong>H. &amp; B. W.</strong>
-            <span>Bewertung auf Cylex</span>
-            <span class="verified">✓ Originaltext · vor 2 Jahren</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 10. Cylex-Doppelung entfernt — siehe Audit #13 (identischer Wortlaut wie #2) -->
-
-    </div>
-    <div class="testi-nav" aria-label="Bewertungen navigieren">
-      <button type="button" class="testi-prev" aria-label="Vorherige Bewertungen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <button type="button" class="testi-next" aria-label="Nächste Bewertungen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>
-    <div style="text-align: center; margin-top: 36px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-
+    <div class="rating-box">
+      <div class="rating-num">4,8 <span class="stars stars-partial" role="img" aria-label="Bewertung: 4,8 von 5 Sternen — Google-Bewertung unseres Betriebs"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span></div>
+      <p class="rating-text">Das ist unsere aktuelle Bewertung bei Google. Die Originaltexte aller Bewertungen — und ob der Wert noch aktuell ist — können Sie dort direkt nachsehen.</p>
       <div class="testi-cta-row"><a href="https://www.google.com/maps/place/Gartenpflege+Buzhala/@49.6907669,9.4647719,703m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47a2a95d9efbb1cf:0x4b520dcee937090!8m2!3d49.6907669!4d9.4647719!16s%2Fg%2F11h90k26bt#reviews" target="_blank" rel="noopener" class="btn btn-secondary ext-2click" data-service="googlemaps" data-href="https://www.google.com/maps/place/Gartenpflege+Buzhala/@49.6907669,9.4647719,703m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47a2a95d9efbb1cf:0x4b520dcee937090!8m2!3d49.6907669!4d9.4647719!16s%2Fg%2F11h90k26bt#reviews">📍 Alle Bewertungen auf Google Maps ansehen →</a></div>
-
-
-      <div class="testi-cta-row"><a href="https://web2.cylex.de/firma-home/gartenpflege-buzhala-13745110.html" target="_blank" rel="noopener" class="btn btn-secondary ext-2click" data-service="cylex" data-href="https://web2.cylex.de/firma-home/gartenpflege-buzhala-13745110.html">📋 Alle Cylex-Bewertungen ansehen →</a></div>
-
     </div>
   </div>
 </section>
@@ -2757,73 +2580,6 @@
 })();
 </script>
 
-<script>
-/* Testimonials-Slider: Pfeil-Buttons + Keyboard */
-(function(){
-  var grid = document.querySelector('.testi-grid');
-  if (!grid) return;
-  var prev = document.querySelector('.testi-prev');
-  var next = document.querySelector('.testi-next');
-  if (!prev || !next) return;
-
-  function step(){
-    var card = grid.querySelector('.testi-card');
-    if (!card) return 320;
-    var gap = parseFloat(getComputedStyle(grid).gap) || 14;
-    return card.offsetWidth + gap;
-  }
-  var updateScheduled = false;
-  function update(){
-    if (updateScheduled) return;
-    updateScheduled = true;
-    requestAnimationFrame(function(){
-      updateScheduled = false;
-      var scrollLeft = grid.scrollLeft;
-      var clientWidth = grid.clientWidth;
-      var scrollWidth = grid.scrollWidth;
-      prev.disabled = scrollLeft <= 1;
-      next.disabled = scrollLeft + clientWidth >= scrollWidth - 1;
-    });
-  }
-  // rAF-basierter Smooth-Scroll (robust gegen prefers-reduced-motion + Browser-Bugs)
-  function smoothScrollBy(element, distance, duration){
-    duration = duration || 450;
-    var start = element.scrollLeft;
-    var target = start + distance;
-    var maxScroll = element.scrollWidth - element.clientWidth;
-    if (target < 0) target = 0;
-    if (target > maxScroll) target = maxScroll;
-    var delta = target - start;
-    if (Math.abs(delta) < 1) return;
-    var startTime = null;
-    function frame(now){
-      if (!startTime) startTime = now;
-      var elapsed = now - startTime;
-      var progress = Math.min(elapsed / duration, 1);
-      // ease-out cubic
-      var ease = 1 - Math.pow(1 - progress, 3);
-      element.scrollLeft = start + delta * ease;
-      if (progress < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-  prev.addEventListener('click', function(){
-    smoothScrollBy(grid, -step());
-  });
-  next.addEventListener('click', function(){
-    smoothScrollBy(grid, step());
-  });
-  grid.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  // Keyboard-Navigation wenn Slider im Focus
-  grid.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); prev.click(); }
-  });
-  grid.setAttribute('tabindex', '0');
-  update();
-})();
-</script>
 
 <script>
 /* Glossar-Slider: Pfeil-Buttons + Keyboard + rAF-Smooth-Scroll */
