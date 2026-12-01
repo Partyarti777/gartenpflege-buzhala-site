@@ -17,16 +17,16 @@
 //     <img> JPEG): nur EIN Origin-Fetch, beide Requests bekommen
 //     dieselbe Response.
 
-const CACHE_VERSION = 'buzhala-v26';
+const CACHE_VERSION = 'buzhala-v27';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/brand.css',
   '/brand.css?v=25',
-  '/main.css?v=29',
-  '/assets/js/partials.js?v=7',
-  '/assets/js/ext-2click.js?v=2',
+  '/main.css?v=30',
+  '/assets/js/partials.js?v=8',
+  '/assets/js/ext-2click.js?v=3',
   '/assets/css/ext-2click.css?v=2',
   '/impressum.html',
   '/datenschutz.html',
@@ -73,7 +73,7 @@ const inflight = new Map();
 
 function cacheKeyFor(request) {
   // WICHTIG: Der Query-String BLEIBT erhalten. Ohne ihn landen
-  // /brand.css?v=19 und /brand.css?v=21 im selben Cache-Slot — das
+  // /brand.css?v=25 und /brand.css?v=25 im selben Cache-Slot — das
   // ?v=-Cache-Busting waere wirkungslos und Cache-First wuerde alte
   // CSS-Dateien dauerhaft ausliefern (sichtbarer Fehler: Skip-Link
   // sichtbar, WhatsApp-Button weiss).
