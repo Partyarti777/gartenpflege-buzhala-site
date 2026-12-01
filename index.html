@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#3FBFB5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<!-- ===== Preconnect: Contact-Worker (Form-Submit, spart ~100ms DNS+TLS) ===== -->
-<link rel="preconnect" href="https://buzhala-contact.buzhala-contact-worker.workers.dev" crossorigin>
 <!-- ===== Font-Preload für Above-the-Fold (Poppins 700 + Inter 400) ===== -->
 <link rel="preload" href="/fonts/pxiByp8kv8JHgFVrLCz7Z11lFc-K.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2" as="font" type="font/woff2" crossorigin>
@@ -1192,115 +1190,30 @@
     color: var(--link);
   }
   .contact-card .ico svg { width: 18px; height: 18px; }
-  .contact-form {
-    background: var(--bg-card);
-    padding: 36px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
+  /* Kontaktkarte rechts: Direktkontakt (Telefon/WhatsApp) - bewusst OHNE
+     Online-Formular. Es werden keine Formulardaten erhoben und keine
+     E-Mails ueber Drittanbieter-Dienste versendet. */
+  .contact-cta { display: flex; flex-direction: column; gap: 18px; }
+  .contact-cta h3 { margin-top: 2px; }
+  .contact-cta .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact-cta .cta-actions .btn { flex: 1 1 220px; justify-content: center; }
+  .contact-cta-list {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 10px;
   }
-  /* Honeypot-Feld: unsichtbar fuer Menschen, von Bots ausgefuellt */
-  .hp-field {
-    position: absolute !important;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    opacity: 0;
-    pointer-events: none;
+  .contact-cta-list li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft);
   }
-  .contact-form label {
-    display: block;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 6px;
-    margin-top: 14px;
+  .contact-cta-list svg {
+    width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+    color: var(--primary);
   }
-  .contact-form label:first-of-type { margin-top: 0; }
-  .contact-form input,
-  .contact-form textarea,
-  .contact-form select {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-    font: inherit;
-    background: var(--bg);
-    color: var(--ink);
-    transition: border-color .15s, background .15s;
-  }
-  .contact-form input:focus,
-  .contact-form textarea:focus,
-  .contact-form select:focus {
-    border-color: var(--primary);
-    background: var(--bg-card);
-  }
-  .contact-form input:focus-visible,
-  .contact-form textarea:focus-visible,
-  .contact-form select:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-  }
-  .contact-form .field-invalid,
-  .contact-form .field-invalid:focus {
-    border-color: var(--error) !important;
-    background: var(--error-bg) !important;
-    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.18);
-  }
-  .consent-label.field-invalid {
-    border-color: var(--error) !important;
-    background: var(--error-bg) !important;
-    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.18);
-  }
-  .consent-label.field-invalid input[type="checkbox"] {
-    outline: 3px solid var(--error);
-    outline-offset: 2px;
-  }
-  .contact-form textarea { min-height: 110px; resize: vertical; }
-  .contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .contact-form button {
-    margin: 20px auto 0;
-    display: block;
-    width: 100%;
-    max-width: 420px;
-    padding: 15px;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 999px;
-    font: inherit;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all .15s;
-    text-align: center;
-  }
-  .contact-form button:hover { background: var(--primary-dark); transform: translateY(-1px); }
-  @media (max-width: 720px) {
-    .contact-form button { max-width: 100%; }
-  }
-  .form-note {
+  .contact-cta-note {
     font-size: 0.8125rem;
     color: var(--ink-soft);
-    margin-top: 14px;
     line-height: 1.5;
   }
-  .form-consent { margin-top: 16px; padding: 12px 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; }
-  .consent-label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
-  .consent-label { min-height: 44px; }
-  .consent-label input[type="checkbox"] { flex: 0 0 auto; width: 24px; height: 24px; margin-top: 0; cursor: pointer; accent-color: var(--primary); }
-  .consent-label a { color: var(--link); text-decoration: underline; }
-  .consent-label a:hover { color: var(--link-hover); }
-  .consent-required { color: var(--error); font-weight: 700; margin-right: 2px; }
-  .field-error {
-    display: block;
-    margin: 6px 0 0;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--error);
-  }
-  .field-error[hidden] { display: none; }
-  .consent-help { color: var(--ink-soft); font-size: 0.8125rem; font-style: italic; }
 
   /* ========== MAPS / STANDORT ========== */
   .map-section { padding: 60px 0 80px; background: var(--bg-soft); }
@@ -1463,10 +1376,6 @@
       .cookie-settings-actions .btn { width: 100%; justify-content: center; }
     }
 
-  .contact-form-status { padding: 14px 18px; border-radius: 12px; margin-bottom: 16px; font-size: 0.95rem; line-height: 1.5; }
-  .contact-form-status.status-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
-  .contact-form-status.status-error { background: var(--error-bg); color: var(--error); border: 1px solid var(--error); }
-  .contact-form-status a { color: inherit; text-decoration: underline; font-weight: 600; }
 
   /* ========== FOOTER ========== */
   .site-footer { padding: 70px 0 32px; background: var(--bg-inverse); color: var(--ink-inverse); }
@@ -1536,7 +1445,7 @@
     }
     .menu-toggle { display: block; }
     .nav-cta { display: none; }
-    .contact-card, .contact-form { padding: 30px; }
+    .contact-card { padding: 30px; }
   }
   @media (max-width: 540px) {
     .services-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -1545,13 +1454,11 @@
     .hero-meta { gap: 14px; flex-wrap: wrap; }
     .hero-meta-item .num { font-size: 1.4rem; }
     .hero-meta-item .label { font-size: 0.8125rem; }
-    .contact-form .row { grid-template-columns: 1fr; }
     .area-grid { grid-template-columns: 1fr; gap: 14px; }
     /* .about-visual: Logo-Container, kein aspect-ratio-Override noetig */
     .contact-grid { grid-template-columns: 1fr; gap: 20px; }
-    .contact-card, .contact-form { padding: 22px 18px; }
+    .contact-card { padding: 22px 18px; }
     .contact-card h3 { font-size: 1.05rem; }
-    .contact-form h3 { font-size: 1.05rem; }
     .qc-tile { padding: 16px 16px 14px; }
     .qc-value { font-size: 1rem; }
     .qc-icon { width: 38px; height: 38px; }
@@ -1681,10 +1588,10 @@
         <h1>Gartenpflege in <span class="turkis">Külsheim</span> &amp; Main-Tauber-Kreis — <span class="turkis">seit 2017</span> in besten Händen.</h1>
         <p class="hero-sub">Gartenpflege in <strong>Külsheim, Tauberbischofsheim, Wertheim &amp; Main-Tauber-Kreis</strong>. <strong>Festpreis auf Anfrage</strong> — kostenlose Vor-Ort-Beratung.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-large" href="#kontakt">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
-            <span class="btn-label">Anfrage senden</span>
-            <span class="btn-sub">kostenlos &amp; unverbindlich</span>
+          <a class="btn btn-primary btn-large" href="tel:+4915734405927">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="btn-label">Jetzt anrufen</span>
+            <span class="btn-sub">01573 4405927 · kostenlos &amp; unverbindlich</span>
           </a>
         </div>
         <div class="hero-meta">
@@ -2011,7 +1918,7 @@
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span> Kontakt aufnehmen</span>
       <h2>Lassen Sie uns über Ihren Garten sprechen.</h2>
-      <p class="section-sub">Rufen Sie an, schreiben Sie WhatsApp, senden Sie eine E-Mail oder nutzen Sie das Formular. Wir melden uns persönlich bei Ihnen.</p>
+      <p class="section-sub">Rufen Sie an oder schreiben Sie uns auf WhatsApp — wir melden uns persönlich bei Ihnen. Nach einer kostenlosen Vor-Ort-Beratung erhalten Sie ein verbindliches schriftliches Festpreis-Angebot.</p>
     </div>
 
     <!-- Prominente Quick-Contact-Leiste entfernt: Festnetz / WhatsApp / Email / Standort
@@ -2037,12 +1944,6 @@
             </a>
           </li>
           <li>
-            <a href="mailto:gartenpflegebuzhala&#64;gmail.com">
-              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-              <div><span class="meta">E-Mail</span><span class="val">gartenpflegebuzhala&#64;gmail.com</span></div>
-            </a>
-          </li>
-          <li>
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Miltenberger+Stra%C3%9Fe+14+97900+K%C3%BClsheim" target="_blank" rel="noopener" class="ext-2click" data-service="googlemaps" data-href="https://www.google.com/maps/dir/?api=1&destination=Miltenberger+Stra%C3%9Fe+14+97900+K%C3%BClsheim">
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
               <div><span class="meta">Standort &amp; Anfahrt</span><span class="val">Miltenberger Str. 14, Külsheim-Hundheim</span></div>
@@ -2061,66 +1962,30 @@
         </div>
       </div>
 
-      <!-- Rechts: Formular -->
-      <form class="contact-form" name="anfrage" id="contact-form" novalidate>
-        <input type="hidden" name="subject" value="Neue Anfrage über gartenpflegeservicebuzhala.de" />
-        <!-- Honeypot gegen Spam-Bots: fuer Menschen unsichtbar, von Bots ausgefuellt.
-             Der Worker verwirft Anfragen stillschweigend, wenn das Feld befuellt ist. -->
-        <div class="hp-field" aria-hidden="true">
-          <label for="website">Bitte nicht ausfuellen</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+      <!-- Rechts: Direktkontakt - BEWUSST OHNE Online-Formular.
+           Es werden keine Formulardaten erhoben und keine Anfragen ueber
+           E-Mail-Drittanbieter versendet (kein Formular-Datenversand). -->
+      <div class="contact-card contact-cta">
+        <span class="contact-eyebrow">Direkt Kontakt aufnehmen</span>
+        <h3>Festpreis-Angebot kostenlos anfordern.</h3>
+        <p>Wir kommen zur kostenlosen Vor-Ort-Beratung zu Ihnen — danach erhalten Sie ein verbindliches schriftliches Festpreis-Angebot in Textform.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="tel:+4915734405927">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            01573 4405927 anrufen
+          </a>
+          <a class="btn btn-secondary-outline ext-2click" href="#" data-href="https://wa.me/4915734405927?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Gartenpflege.%20K%C3%B6nnen%20Sie%20mich%20kurz%20beraten%3F" data-service="whatsapp" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp schreiben
+          </a>
         </div>
-        <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite" hidden></div>
-        <span class="form-eyebrow">Schriftliche Anfrage</span>
-        <h3>Festpreis-Angebot kostenlos anfordern</h3>
-        <label for="name">Ihr Name</label>
-        <input id="name" name="name" type="text" required autocomplete="name" placeholder="Vor- und Nachname" aria-describedby="name-error" />
-        <span class="field-error" id="name-error" role="alert" hidden>Bitte geben Sie Ihren Namen an.</span>
-
-        <div class="row">
-          <div>
-            <label for="phone">Telefon</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="z.B. 09345 ..." inputmode="tel" required aria-describedby="phone-error" />
-            <span class="field-error" id="phone-error" role="alert" hidden>Bitte geben Sie eine Telefonnummer an.</span>
-          </div>
-          <div>
-            <label for="email">E-Mail (optional)</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="ihre&#64;mail.de" aria-describedby="email-error" />
-            <span class="field-error" id="email-error" role="alert" hidden>Bitte prüfen Sie Ihre E-Mail-Adresse.</span>
-          </div>
-        </div>
-
-        <label for="topic">Worum geht es?</label>
-        <select id="topic" name="topic">
-          <option>Rasenpflege (regelmäßig)</option>
-          <option>Rasenpflege (einmalig)</option>
-          <option>Heckenschnitt / Formschnitt</option>
-          <option>Rollrasen verlegen</option>
-          <option>Pflasterarbeiten</option>
-          <option>Baumschnitt / Fällung</option>
-          <option>Neugestaltung</option>
-          <option>Hausverwaltung / Gewerbe</option>
-          <option>Sonstiges</option>
-        </select>
-
-        <label for="message">Kurzbeschreibung Ihres Anliegens</label>
-        <textarea id="message" name="message" placeholder="z.B. Hecke ca. 25 Meter, Formschnitt auf 1,60 m, Termin in 2 Wochen möglich. Bei Rollrasen: ungefähre Fläche in m²."></textarea>
-
-        <div class="form-consent">
-          <label class="consent-label">
-            <input type="checkbox" id="consent-datenschutz" name="consent-datenschutz" required aria-required="true" aria-describedby="consent-help consent-error" />
-            <span class="field-error" id="consent-error" role="alert" hidden>Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.</span>
-            <span><span class="consent-required" aria-hidden="true">*</span> Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin darüber informiert, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. Keine Weitergabe an Dritte, kein Newsletter. <span id="consent-help" class="consent-help">Pflichtfeld.</span></span>
-          </label>
-        </div>
-        <!-- Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO): Zeitpunkt der Einwilligung
-             + Version der Datenschutzerklaerung. Wird serverseitig mitprotokolliert. -->
-        <input type="hidden" name="consent-timestamp" id="consent-timestamp" value="" />
-        <input type="hidden" name="consent-version" id="consent-version" value="2026-11-29" />
-
-        <button type="submit" id="contact-submit">Anfrage senden — kostenlos &amp; unverbindlich</button>
-        <p class="form-note">Wir nutzen Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Details zur Speicherdauer und zu Ihren Rechten finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-      </form>
+        <ul class="contact-cta-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Festpreis-Angebot statt Stundenabrechnung</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Vor-Ort-Beratung kostenlos und unverbindlich</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Angebot in Textform — gesetzliches Widerrufsrecht gilt</li>
+        </ul>
+        <p class="contact-cta-note">Rückfragen zu Ihrem Angebot nehmen wir telefonisch oder per WhatsApp entgegen. Unsere E-Mail-Adresse ist im <a href="impressum.html">Impressum</a> hinterlegt.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -2276,106 +2141,7 @@
 })();
 </script>
 
-<script>
-/* Contact-Form: sendet via Cloudflare Worker */
-(function(){
-  var form = document.getElementById("contact-form");
-  if (!form) return;
-  var status = document.getElementById("contact-form-status");
-  var submitBtn = form.querySelector("button[type=submit], button:not([type])");
-  var WORKER_URL = "https://buzhala-contact.buzhala-contact-worker.workers.dev/";
 
-  // Zeitpunkt der Bestätigung festhalten, sobald die Checkbox gesetzt wird
-  var consentBox = document.getElementById("consent-datenschutz");
-  var consentTsField = document.getElementById("consent-timestamp");
-  if (consentBox && consentTsField) {
-    consentBox.addEventListener("change", function(){
-      if (consentBox.checked && !consentTsField.value) {
-        consentTsField.value = new Date().toISOString();
-      }
-      if (!consentBox.checked) { consentTsField.value = ""; }
-    });
-  }
-
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var firstInvalid = null;
-    var labels = [];
-    form.querySelectorAll('input, textarea, select').forEach(function(el){
-      if (!el.required) return;
-      var ok = true;
-      if (el.type === 'checkbox') ok = el.checked;
-      else if (el.type === 'email' || el.type === 'tel') ok = el.value.trim().length > 0;
-      else ok = el.value.trim().length > 0;
-      var lbl = el.closest('label') || el.parentElement.querySelector('label[for="' + el.id + '"]');
-      var rawName = (lbl ? lbl.textContent : el.name || el.id || 'Feld').trim().replace(/\s*\*$/, '').trim();
-      var name = el.type === 'checkbox'
-        ? 'Datenschutzerklärung (gelesen)'
-        : (rawName.length > 28 ? rawName.substring(0, 28).replace(/\s+\S*$/, '') + '…' : rawName);
-      if (!ok) {
-        el.classList.add('field-invalid');
-        el.setAttribute('aria-invalid', 'true');
-        var parentLbl = el.closest('.consent-label');
-        if (parentLbl) parentLbl.classList.add('field-invalid');
-        if (!firstInvalid) firstInvalid = el;
-        labels.push(name);
-      } else {
-        el.classList.remove('field-invalid');
-        el.removeAttribute('aria-invalid');
-        var parentLblOk = el.closest('.consent-label');
-        if (parentLblOk) parentLblOk.classList.remove('field-invalid');
-      }
-    });
-    if (firstInvalid) {
-      status.hidden = false;
-      status.className = "contact-form-status status-error";
-      status.innerHTML = "<strong>Bitte ergänzen:</strong> " + labels.join(', ') + ".";
-      status.scrollIntoView({behavior: 'smooth', block: 'center'});
-      try { firstInvalid.focus(); } catch (e) {}
-      return;
-    }
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Wird gesendet …"; }
-    status.hidden = true;
-    // Zeitpunkt der Bestätigung mitschicken (Nachweis nach Art. 13 DSGVO) — wird beim
-    // Setzen der Checkbox gesetzt, sonst als Absendezeitpunkt nachgetragen.
-    var tsField = document.getElementById("consent-timestamp");
-    if (tsField && !tsField.value) { tsField.value = new Date().toISOString(); }
-    var formData = new FormData(form);
-    fetch(WORKER_URL, {
-      method: "POST",
-      body: formData,
-      headers: { "Accept": "application/json" }
-    })
-    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
-    .then(function(res){
-      if (res.ok && res.j.ok) {
-        status.hidden = false;
-        status.className = "contact-form-status status-ok";
-        status.innerHTML = '<strong>✓ Vielen Dank!</strong> Wir haben Ihre Anfrage erhalten und melden uns. <br><small>Bei Eile: <a href="tel:+4915734405927">01573 4405927</a> (WhatsApp)</small>';
-        form.reset();
-        form.querySelectorAll('.field-invalid').forEach(function(el){
-          el.classList.remove('field-invalid');
-          el.removeAttribute('aria-invalid');
-        });
-        form.querySelectorAll('.consent-label.field-invalid').forEach(function(el){
-          el.classList.remove('field-invalid');
-        });
-      } else {
-        var msg = (res.j && (res.j.message || res.j.error)) || "Unbekannter Fehler";
-        throw new Error(msg);
-      }
-    })
-    .catch(function(err){
-      status.hidden = false;
-      status.className = "contact-form-status status-error";
-      status.innerHTML = "<strong>Fehler:</strong> " + (err.message || "Mail konnte nicht gesendet werden.") + " <br><small>Bitte rufen Sie uns direkt an: <a href=\"tel:+4915734405927\">01573 4405927</a></small>";
-    })
-    .finally(function(){
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Anfrage senden — kostenlos & unverbindlich"; }
-    });
-  });
-})();
-</script>
 
 
 <script>
@@ -2442,7 +2208,7 @@
 })();
 </script>
 
-<script src="assets/js/partials.js?v=6" defer></script>
+<script src="assets/js/partials.js?v=7" defer></script>
 <script src="assets/js/click-stats.js?v=5" defer></script>
 <script src="assets/js/mobile-menu.js?v=1" defer></script>
 <script src="assets/js/ext-2click.js?v=2" defer></script>
