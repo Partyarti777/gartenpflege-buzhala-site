@@ -4,7 +4,7 @@
    Läuft NACH cookie-banner.js (beide defer → Reihenfolge erhalten).
    Nutzt die öffentliche API window.BuzhalaConsent, damit der Consent-
    Store nur an einer Stelle gepflegt wird und der Messdienst
-   (Cloudflare Beacon + Klick-Statistik) bei jeder Änderung korrekt
+   (Cloudflare Beacon) bei jeder Änderung korrekt
    aktiviert bzw. deaktiviert wird.
    ============================================================ */
 (function () {
@@ -84,6 +84,15 @@
           api.set(true);
           syncCheckbox();
           setStatus('Alle Kategorien akzeptiert. Danke!');
+        });
+      }
+
+      // Widerruf der 2-Klick-Bestaetigungen fuer externe Dienste
+      var extBtn = document.getElementById('extConsentReset');
+      if (extBtn && api.resetExtConsent) {
+        extBtn.addEventListener('click', function () {
+          api.resetExtConsent();
+          setStatus('Die 2-Klick-Bestätigungen wurden gelöscht. Beim nächsten Klick auf einen externen Link (Google Maps, Instagram, TikTok) werden Sie erneut gefragt.');
         });
       }
     }

@@ -20,6 +20,7 @@
   'use strict';
 
   var KEY = 'buzhala_cookie_consent_v1';
+  var EXT_KEY = 'buzhala_ext_consent_v1';   // 2-Klick-Bestaetigungen externer Dienste
   var CONSENT_VERSION = 2;
   var CATEGORIES = ['necessary', 'statistics'];
 
@@ -28,7 +29,7 @@
     '    <div class="cookie-inner">',
     '      <div class="cookie-text">',
     '        <strong>🍪 Cookies &amp; Datenschutz</strong>',
-    '        <p>Diese Website verwendet Cookies und vergleichbare Technologien. <strong>Notwendige</strong> Cookies sind für den Betrieb erforderlich und immer aktiv. <strong>Statistik</strong> (Seitenaufruf- und Klickmessung ohne Cookies und ohne Nutzerkennungen) wird <strong>nur nach Ihrer Einwilligung</strong> geladen. Details in der <a href="cookies.html">Cookie-Erklärung</a> und <a href="datenschutz.html">Datenschutzerklärung</a>. <button type="button" class="cookie-info-btn" aria-label="Was bedeutet Statistik?">ⓘ</button></p>',
+    '        <p>Diese Website verwendet Cookies und vergleichbare Technologien. <strong>Notwendige</strong> Cookies sind für den Betrieb erforderlich und immer aktiv. <strong>Statistik</strong> (Seitenaufrufmessung ohne Cookies und ohne Nutzerkennungen) wird <strong>nur nach Ihrer Einwilligung</strong> geladen. <strong>Ablehnen</strong> entfernt auch Ihre früheren 2-Klick-Bestätigungen für externe Links (Google Maps, Instagram, TikTok) — danach werden diese erneut erfragt. Details in der <a href="cookies.html">Cookie-Erklärung</a> und <a href="datenschutz.html">Datenschutzerklärung</a>. <button type="button" class="cookie-info-btn" aria-label="Was bedeutet Statistik?">ⓘ</button></p>',
     '      </div>',
     '      <div class="cookie-actions">',
     '        <button type="button" class="btn btn-secondary-outline cookie-btn cookie-btn-reject" data-cookie="necessary">Ablehnen</button>',
@@ -82,6 +83,12 @@
     catch (e) { return null; }
   }
 
+  // 2-Klick-Bestaetigungen (Google Maps, Instagram, TikTok) widerrufen:
+  // Der Eintrag wird geloescht -> die Abfrage erscheint beim naechsten Klick wieder.
+  function clearExtConsent() {
+    try { localStorage.removeItem(EXT_KEY); } catch (e) { /* ignore */ }
+  }
+
   function setConsent(c) {
     var payload = {
       necessary: true,
@@ -91,6 +98,10 @@
       ts: Date.now()
     };
     try { localStorage.setItem(KEY, JSON.stringify(payload)); } catch (e) { /* ignore */ }
+    // Statistik abgelehnt = keine Messdienste UND keine erteilten
+    // 2-Klick-Bestaetigungen mehr (Art. 7 Abs. 3 DSGVO: Widerruf so
+    // einfach wie Erteilung).
+    if (!payload.statistics) clearExtConsent();
     document.body.classList.remove('has-cookie-banner');
     banner.hidden = true;
     applyConsent(payload);
@@ -219,6 +230,7 @@
 
   window.BuzhalaConsent = {
     KEY: KEY,
+    EXT_KEY: EXT_KEY,
     VERSION: CONSENT_VERSION,
     CATEGORIES: CATEGORIES,
     get: getConsent,
@@ -232,6 +244,11 @@
       if (wasActive && !statScriptsActive()) location.reload();
       return res;
     },
-    openSettings: showModal
+    openSettings: showModal,
+    // Widerruf der 2-Klick-Bestaetigungen (Art. 7 Abs. 3 DSGVO)
+    resetExtConsent: clearExtConsent,
+    hasExtConsent: function () {
+      try { return !!localStorage.getItem(EXT_KEY); } catch (e) { return false; }
+    }
   };
 })();
