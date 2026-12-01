@@ -2,10 +2,10 @@
    Gartenpflege Buzhala · Click-Stats Frontend-Tracker
    ----------------------------------------------------------
    Sendet einen anonymen Click-Event pro Klick auf die drei
-   mobilen Sticky-Buttons (Festnetz/Mobil/WhatsApp) an den
+   mobilen Sticky-Buttons (Festnetz/Mobil) an den
    buzhala-stats Worker. KEIN Cookie, KEIN LocalStorage,
    KEIN User-Identifier. Failt silent — blockiert niemals
-   den eigentlichen Klick-Flow (tel:/wa.me-Navigation).
+   den eigentlichen Klick-Flow (tel:-Navigation).
 
    DSGVO/TDDDG: Der Tracker wird ERST NACH ausdrücklicher
    Einwilligung aktiviert (Kategorie "Statistik"). Ohne
@@ -17,7 +17,7 @@
   'use strict';
 
   var ENDPOINT = 'https://buzhala-stats.buzhala-contact-worker.workers.dev/count';
-  var BUTTON_CLASSES = ['smfest', 'smcall', 'smwa'];
+  var BUTTON_CLASSES = ['smfest', 'smcall'];
   var CONSENT_KEY = 'buzhala_cookie_consent_v1';
 
   // Aktiv nur mit Einwilligung. Startwert aus dem Consent-Store.
@@ -75,7 +75,7 @@
     var buttonId = getButtonId(anchor);
     if (!buttonId) return;
     send(buttonId);
-    // default action (tel:, wa.me, etc.) läuft weiter — kein preventDefault
+    // default action (tel:) läuft weiter — kein preventDefault
   }
 
   // Consent-Änderungen live mitnehmen (Banner / Cookie-Einstellungen).

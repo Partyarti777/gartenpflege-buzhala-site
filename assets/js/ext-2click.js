@@ -1,4 +1,4 @@
-/* 2-Klick-Loesung fuer externe Dienste (WhatsApp, Instagram, TikTok, Google Maps)
+/* 2-Klick-Loesung fuer externe Dienste (Instagram, TikTok, Google Maps)
    Echte 2-Klick mit <dialog>-Modal statt window.confirm().
    Consent wird in localStorage (buzhala_ext_consent_v1) gespeichert.
 */
@@ -8,13 +8,6 @@
   var KEY = 'buzhala_ext_consent_v1';
 
   var SERVICES = {
-    whatsapp: {
-      name: 'WhatsApp',
-      icon: '💬',
-      color: '#25D366',
-      text: 'Beim Öffnen werden Gerätedaten (Telefonnummer-Hash, Geräte-ID, ggf. Werbe-ID) an Meta Platforms Ireland Ltd. übertragen — noch bevor Sie eine Nachricht senden. Auf mobilen Geräten öffnet sich WhatsApp direkt als App.',
-      cta: 'WhatsApp öffnen'
-    },
     instagram: {
       name: 'Instagram',
       icon: '📷',

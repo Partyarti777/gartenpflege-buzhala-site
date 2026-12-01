@@ -216,7 +216,6 @@
   }
   .sticky-mobile-cta a.smcall { background: var(--primary, #1f6b4a); color: white; }
   .sticky-mobile-cta a.smfest { background: var(--primary, #1f6b4a); color: white; }
-  .sticky-mobile-cta a.smwa { background: var(--wa, #0f6d33); color: white; flex: 0 0 auto; padding: 14px 18px !important; }
   .sticky-mobile-cta a svg { width: 20px !important; height: 20px !important; flex-shrink: 0; }
   .sticky-mobile-cta a:hover { transform: translateY(-1px); }
 }
