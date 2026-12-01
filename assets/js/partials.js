@@ -71,6 +71,7 @@
     '        <ul>',
     '          <li><a href="tel:+499345927534" itemprop="telephone">09345 927534</a> · Festnetz</li>',
     '          <li><a href="tel:+4915734405927">01573 4405927</a> · Mobil</li>',
+    '          <li><a href="#" id="openCookieSettings">Cookie-Einstellungen</a></li>',
     '          <li><a href="#" class="ext-2click" data-service="instagram" data-href="https://www.instagram.com/gartenpflegebuzhala/" target="_blank" rel="noopener">Instagram</a></li>',
     '          <li><a href="#" class="ext-2click" data-service="tiktok" data-href="https://www.tiktok.com/@gartenpflegebuzhala1" target="_blank" rel="noopener">TikTok</a></li>',
     '          <li>Miltenberger Str. 14</li>',
