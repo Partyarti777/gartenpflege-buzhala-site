@@ -400,15 +400,17 @@
     line-height: 1; margin-bottom: 4px;
   }
   .hero-meta-item .lbl { font-size: 0.85rem; color: var(--ink-soft); }
+  .hero-meta-item { text-align: center; }
   /* Hinweis zur Echtheit der Bewertungen (§ 5b UWG) */
   .rating-note {
     display: block;
     font-size: 0.72rem;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--ink-soft);
     opacity: 0.85;
-    max-width: 30ch;
-    margin-top: 4px;
+    max-width: 34ch;
+    margin: 8px auto 0;
+    text-align: center;
   }
   /* BGH-konforme Zusatzangabe zur Durchschnittsbewertung: Gesamtzahl + Zeitraum */
   .rating-meta {
@@ -447,11 +449,20 @@
   /* Hero-Bewertung als 2-Klick-Link zu den Original-Bewertungen bei Google.
      Der Link liegt auf den Sternen selbst; die Datenschutzerklaerung
      (Abschnitt 6) beschreibt den 2-Klick-Vorgang. */
-  .hero-rating-link { display: block; text-decoration: none; color: inherit; }
+  .hero-rating-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+  }
   .hero-rating-link .lbl { display: block; }
+  .hero-rating-link .rating-meta { display: block; margin-top: 2px; }
+  .hero-rating-link .ext-hint { display: block; margin-top: 3px; }
   .hero-rating-link .stars-row { transition: transform .18s ease; }
   .hero-rating-link:hover .stars-row { transform: scale(1.05); }
-  .hero-rating-link .ext-hint { color: #5fd9cf; font-weight: 600; }
+  .hero-rating-link .ext-hint { display: block; margin-top: 3px; color: #5fd9cf; font-weight: 600; }
   .hero-rating-link:hover .ext-hint,
   .hero-rating-link:focus-visible .ext-hint { text-decoration: underline; text-underline-offset: 3px; }
   .hero-rating-link:focus-visible { outline: 3px solid #5fd9cf; outline-offset: 4px; border-radius: 6px; }
