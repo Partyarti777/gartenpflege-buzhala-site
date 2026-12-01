@@ -4,8 +4,8 @@
    Wird auf allen Seiten per <script defer> geladen.
 
    WICHTIG (DSGVO/TDDDG):
-   - Nicht-essenzielle Dienste (Cloudflare Web Analytics, Button-Klick-
-     Statistik) werden ERST NACH ausdrücklicher Einwilligung geladen.
+   - Nicht-essenzielle Dienste (Cloudflare Web Analytics) werden ERST NACH
+     ausdrücklicher Einwilligung geladen.
    - Das Skript-Tag des Beacon liegt in der HTML-Datei als "Data-Block"
      (type="text/plain") vor → der Browser stellt vor der Einwilligung
      KEINEN Request an static.cloudflareinsights.com ab.
