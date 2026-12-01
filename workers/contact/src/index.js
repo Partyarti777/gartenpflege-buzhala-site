@@ -6,7 +6,7 @@
  *
  * - POST / (multipart/form-data oder urlencoded)
  * - CORS nur für eigene Domains (ALLOWED_ORIGIN)
- * - Server-side Validation inkl. serverseitiger Einwilligungsprüfung
+ * - Server-side Validation inkl. serverseitiger Prüfung der Datenschutz-Bestätigung
  *   (Feld "consent-datenschutz" ist Pflicht)
  * - Honeypot gegen Bots (Feld "website")
  * - Kein IP-Rate-Limit (kein KV-Binding) — siehe Datenschutzerklärung
@@ -107,12 +107,12 @@ export default {
       return new Response(JSON.stringify({ ok: true }), { status: 200, headers: corsHeaders });
     }
 
-    // Datenschutz-Einwilligung: MUSS serverseitig geprueft werden, sonst
-    // koennten Anfragen ohne Einwilligung trotzdem verarbeitet werden.
+    // Datenschutz-Bestaetigung (Art. 13 DSGVO): MUSS serverseitig geprueft werden,
+    // sonst koennten Anfragen ohne Bestaetigung trotzdem verarbeitet werden.
     const consent = (form.get('consent-datenschutz') || '').toString().trim().toLowerCase();
     if (!['on', 'true', '1', 'yes'].includes(consent)) {
       return new Response(
-        JSON.stringify({ error: 'consent_required', message: 'Ohne Einwilligung in die Datenverarbeitung koennen wir die Anfrage nicht bearbeiten.' }),
+        JSON.stringify({ error: 'consent_required', message: 'Ohne Bestaetigung, dass Sie die Datenschutzerklaerung gelesen haben, koennen wir die Anfrage nicht bearbeiten.' }),
         { status: 400, headers: corsHeaders },
       );
     }
@@ -123,9 +123,9 @@ export default {
     const topic = (form.get('topic') || '').toString().trim();
     const message = (form.get('message') || '').toString().trim();
 
-    // Einwilligungs-Nachweis (Art. 7 Abs. 1 DSGVO): Das Frontend schickt den
-    // Zeitpunkt der Einwilligung und die Version der Datenschutzerklaerung mit.
-    // Ohne Zeitpunkt laeuft die Anfrage trotzdem (die Einwilligungspruefung oben
+    // Nachweis der Bestaetigung (Art. 13 DSGVO): Das Frontend schickt den
+    // Zeitpunkt der Bestaetigung und die Version der Datenschutzerklaerung mit.
+    // Ohne Zeitpunkt laeuft die Anfrage trotzdem (die Bestaetigungspruefung oben
     // bleibt massgeblich) — dann wird der Nachweis als "unbekannt" markiert.
     const consentTs = (form.get('consent-timestamp') || '').toString().trim();
     const consentVersion = (form.get('consent-version') || '').toString().trim().slice(0, 40);
@@ -133,8 +133,8 @@ export default {
       ? new Date(consentTs).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })
       : 'unbekannt (Formular ohne Zeitstempel)';
     const consentProof = `${consentDate} · Datenschutzerklärung Version ${consentVersion || 'unbekannt'}`;
-    // Server-seitiger Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO) im Log.
-    console.log('Einwilligungsnachweis:', consentProof);
+    // Server-seitiger Nachweis der Bestaetigung (Art. 13 DSGVO) im Log.
+    console.log('Bestaetigungsnachweis (Datenschutzerklaerung gelesen):', consentProof);
 
     // Validation
     if (!name || name.length < 2 || name.length > 100) {
@@ -173,7 +173,7 @@ export default {
         <tr><td style="padding:6px 12px;background:#f3efe2;"><strong>Telefon</strong></td><td style="padding:6px 12px;"><a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a></td></tr>
         ${email ? `<tr><td style="padding:6px 12px;background:#f3efe2;"><strong>E-Mail</strong></td><td style="padding:6px 12px;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>` : ''}
         ${topic ? `<tr><td style="padding:6px 12px;background:#f3efe2;"><strong>Worum geht es</strong></td><td style="padding:6px 12px;">${escapeHtml(topic)}</td></tr>` : ''}
-        <tr><td style="padding:6px 12px;background:#f3efe2;"><strong>Einwilligung (Nachweis Art. 7 Abs. 1 DSGVO)</strong></td><td style="padding:6px 12px;">${escapeHtml(consentProof)}</td></tr>
+        <tr><td style="padding:6px 12px;background:#f3efe2;"><strong>Datenschutzerklaerung gelesen (Nachweis Art. 13 DSGVO)</strong></td><td style="padding:6px 12px;">${escapeHtml(consentProof)}</td></tr>
         <tr><td style="padding:6px 12px;background:#f3efe2;vertical-align:top;"><strong>Nachricht</strong></td><td style="padding:6px 12px;white-space:pre-wrap;">${escapeHtml(message)}</td></tr>
       </table>
       <hr>
@@ -190,7 +190,7 @@ Neue Kontaktanfrage
 Name:     ${name}
 Telefon:  ${phone}
 ${email ? `E-Mail:   ${email}\n` : ''}${topic ? `Worum:    ${topic}\n` : ''}
-Einwilligung (Nachweis Art. 7 Abs. 1 DSGVO): ${consentProof}
+Datenschutzerklaerung gelesen (Nachweis Art. 13 DSGVO): ${consentProof}
 
 Nachricht:
 ${message}
@@ -231,7 +231,7 @@ Land: ${request.cf?.country || 'unknown'}
       console.log('Mail sent via Resend, id:', result.id);
 
       // Bestaetigungsmail an die anfragende Person: Bestaetigung des Eingangs
-      // und Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO). Ein Fehler hier
+      // und Nachweis der Datenschutz-Bestaetigung (Art. 13 DSGVO). Ein Fehler hier
       // darf die Anfrage NICHT fehlschlagen — die interne Mail ist bereits raus.
       let confirmationSent = false;
       if (email) {
@@ -243,9 +243,9 @@ Land: ${request.cf?.country || 'unknown'}
           so bald wie möglich bei Ihnen — in der Regel innerhalb von 1–2 Werktagen,
           bei dringenden Anfragen gerne auch telefonisch.</p>
           <p style="color:#666;font-size:0.9em;">
-            Ihre Einwilligung in die Verarbeitung Ihrer Angaben wurde am
+            Ihre Bestätigung, dass Sie die Datenschutzerklärung gelesen haben, wurde am
             ${escapeHtml(consentDate)} erteilt (Datenschutzerklärung, Version ${escapeHtml(consentVersion || 'unbekannt')}).
-            Sie können Ihre Einwilligung jederzeit per E-Mail widerrufen.
+            Ihre Angaben werden zur Bearbeitung Ihrer Anfrage auf Grundlage von Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO verarbeitet.
           </p>
           <p style="color:#666;font-size:0.9em;">
             Gartenpflege &amp; Service Buzhala · Fatmir Buzhala<br>
@@ -260,7 +260,7 @@ Hallo ${name},
 
 wir haben Ihre Anfrage am ${consentDate} erhalten und melden uns so bald wie möglich bei Ihnen — in der Regel innerhalb von 1-2 Werktagen, bei dringenden Anfragen gerne auch telefonisch.
 
-Ihre Einwilligung in die Verarbeitung Ihrer Angaben wurde am ${consentDate} erteilt (Datenschutzerklärung, Version ${consentVersion || 'unbekannt'}). Sie können Ihre Einwilligung jederzeit per E-Mail widerrufen.
+Ihre Bestätigung, dass Sie die Datenschutzerklärung gelesen haben, wurde am ${consentDate} erteilt (Datenschutzerklärung, Version ${consentVersion || 'unbekannt'}). Ihre Angaben werden zur Bearbeitung Ihrer Anfrage auf Grundlage von Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO verarbeitet.
 
 Gartenpflege & Service Buzhala · Fatmir Buzhala
 Miltenberger Str. 14 · 97900 Külsheim-Hundheim
