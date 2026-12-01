@@ -31,6 +31,23 @@
     },
   };
 
+  // Verbindliche Ziel-URL: data-href hat Vorrang vor href.
+  // (Footer-Links nutzen href="#", damit ohne JavaScript nichts
+  //  passiert - der echte Ziel steht in data-href.)
+  function targetHref(a) {
+    return a.getAttribute('data-href') || a.getAttribute('href') || '';
+  }
+
+  // Nach erteilter Bestaetigung: href auf die echte URL setzen,
+  // damit Mittelklick und "Link kopieren" funktionieren.
+  function syncHref(a) {
+    var svc = a.getAttribute('data-service');
+    var c = getConsent();
+    if (!svc || !c[svc]) return;
+    var href = targetHref(a);
+    if (href && a.getAttribute('href') !== href) a.setAttribute('href', href);
+  }
+
   function getConsent() {
     try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
   }
@@ -84,6 +101,8 @@
     confirmBtn.addEventListener('click', function () {
       if (!currentSvc || !currentHref) return;
       setConsent(currentSvc);
+      // Alle Anker dieses Dienstes auf die echte URL setzen.
+      document.querySelectorAll('a.ext-2click[data-service="' + currentSvc + '"]').forEach(syncHref);
       window.open(currentHref, '_blank', 'noopener');
       closeModal();
     });
@@ -126,14 +145,22 @@
       // Verhindere doppelte Bindung
       if (a.__extBound) return;
       a.__extBound = true;
+      syncHref(a);
       a.addEventListener('click', function (e) {
         var svc = a.getAttribute('data-service');
-        var href = a.getAttribute('data-href') || a.getAttribute('href');
+        var href = targetHref(a);
         if (!svc || !href || href === '#') return;
         var consent = getConsent();
         if (consent[svc]) {
-          // Bereits zugestimmt: der regulaere Link-Klick (target="_blank")
-          // genuegt - kein zusaetzliches window.open (sonst zwei Tabs).
+          // Bereits zugestimmt: jetzt direkt oeffnen. Wichtig ist die URL aus
+          // data-href - bei href="#" wuerde der regulaere Klick sonst nur
+          // zur Seite ".../#" fuehren. preventDefault + genau EIN Fenster.
+          e.preventDefault();
+          var w = window.open(href, '_blank', 'noopener');
+          if (!w) {
+            // Popup-Blocker: im selben Tab oeffnen.
+            try { window.location.href = href; } catch (err) { /* ignore */ }
+          }
           return;
         }
         e.preventDefault();
