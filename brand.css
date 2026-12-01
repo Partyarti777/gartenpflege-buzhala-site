@@ -314,6 +314,16 @@ p { margin: 0 0 1em; }
 }
 .legal-section li { margin-bottom: 6px; }
 
+.legal-section .legal-end {
+  margin-top: 18px !important;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 40, 30, .14);
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--ink-soft, #4a5a52);
+  text-align: center;
+}
+
 .legal-card {
   background: var(--bg-card);
   border: 1px solid var(--line);

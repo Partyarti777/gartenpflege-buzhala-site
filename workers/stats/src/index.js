@@ -1,8 +1,8 @@
 /* ============================================================
    Gartenpflege Buzhala · Click-Stats Worker
    ----------------------------------------------------------
-   Empfängt anonyme Click-Events der 3 mobilen Sticky-Buttons
-   (Festnetz, Mobil, WhatsApp) und stellt ein token-geschütztes
+   Empfängt anonyme Click-Events der 2 mobilen Sticky-Buttons
+   (Festnetz, Mobil) und stellt ein token-geschütztes
    Dashboard bereit. KEINE Cookies, KEINE User-IDs, KEINE IPs
    in KV — nur Button-ID + Tageszähler. DSGVO-konform.
 
@@ -16,8 +16,8 @@
    KV:      wrangler kv:namespace create CLICK_STATS
    ============================================================ */
 
-const ALLOWED_BUTTONS = ['smfest', 'smcall', 'smwa'];
-const BUTTON_LABELS = { smfest: 'Festnetz', smcall: 'Mobil', smwa: 'WhatsApp' };
+const ALLOWED_BUTTONS = ['smfest', 'smcall'];
+const BUTTON_LABELS = { smfest: 'Festnetz', smcall: 'Mobil' };
 const RATE_LIMIT_MAX = 20;          // requests
 const RATE_LIMIT_WINDOW_MS = 10_000; // per 10 seconds per IP
 const DAILY_TTL_SECONDS = 40 * 24 * 60 * 60; // 40 days
