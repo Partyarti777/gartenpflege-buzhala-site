@@ -437,11 +437,18 @@
   }
   .hero.hero-with-video .stars { --stars-fill: #fbfaf6; --stars-empty: rgba(251,250,246,.62); }
 
-  /* Bewertungssterne im Bewertungs-Header (heller Hintergrund):
-     gleiche Teilfuellung wie im Hero, aber mit dunkler Kontur und goldener
-     Fuellung — 4 volle Sterne + 80 % des 5. (4,8), KEINE Bestnote. */
-  .rating-num .stars-partial { --stars-fill: var(--star); --stars-empty: rgba(11,31,23,.42); font-size: 1.5rem; vertical-align: .06em; }
-  .rating-num .stars-partial .stars-row { line-height: 1; }
+  /* Hero-Bewertung als 2-Klick-Link zu den Original-Bewertungen bei Google.
+     Der Link liegt auf den Sternen selbst; die Datenschutzerklaerung
+     (Abschnitt 6) beschreibt den 2-Klick-Vorgang. */
+  .hero-rating-link { display: block; text-decoration: none; color: inherit; }
+  .hero-rating-link .lbl { display: block; }
+  .hero-rating-link .stars-row { transition: transform .18s ease; }
+  .hero-rating-link:hover .stars-row { transform: scale(1.05); }
+  .hero-rating-link .ext-hint { color: #5fd9cf; font-weight: 600; }
+  .hero-rating-link:hover .ext-hint,
+  .hero-rating-link:focus-visible .ext-hint { text-decoration: underline; text-underline-offset: 3px; }
+  .hero-rating-link:focus-visible { outline: 3px solid #5fd9cf; outline-offset: 4px; border-radius: 6px; }
+
 
   /* Stylized garden illustrations (pure CSS) */
   .hv-1 {
@@ -817,202 +824,6 @@
   .about-points svg { width: 18px; height: 18px; }
   .about-points .title { font-weight: 600; color: var(--ink); display: block; margin-bottom: 2px; }
   .about-points .desc { font-size: 0.92rem; color: var(--ink-soft); margin: 0; }
-
-  /* ========== TESTIMONIALS ========== */
-  .testimonials-section { background: var(--bg-soft); }
-  .testi-source-heading {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 32px 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--line);
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--ink);
-  }
-  .testi-source-heading:first-of-type { margin-top: 8px; }
-  .testi-source-heading .src-icon { font-size: 1.3rem; }
-  .testi-source-heading .src-meta {
-    margin-left: auto;
-    font-weight: 500;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-  }
-  .testi-timestamp {
-    display: block;
-    margin-top: 6px;
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-    font-weight: 400;
-  }
-  .testi-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin-bottom: 40px; }
-  .rating-combined { text-align: center; }
-  .rating-num {
-    font-family: 'Poppins', sans-serif; font-weight: 700;
-    font-size: 2.4rem; color: var(--ink); line-height: 1;
-    display: flex; align-items: center; justify-content: center; gap: 12px;
-    margin-bottom: 10px;
-  }
-  .stars-inline {
-    color: var(--star); font-size: 1.4rem; letter-spacing: 0.06em;
-  }
-  .rating-label {
-    font-size: 0.95rem; color: var(--ink-soft);
-    max-width: 620px; margin: 0 auto; line-height: 1.55;
-  }
-  .google-rating {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--bg-card);
-    padding: 18px 24px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    min-height: 84px;
-    min-width: 320px;
-    flex: 1 1 340px;
-    max-width: 440px;
-  }
-  .google-logo {
-    width: 32px; height: 32px;
-    background: conic-gradient(from -45deg, #4285F4 0deg 90deg, #34A853 90deg 180deg, #FBBC05 180deg 270deg, #EA4335 270deg 360deg);
-    -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 9px, black 9px 16px, transparent 16px 22px);
-    mask: radial-gradient(circle at 50% 50%, transparent 0 9px, black 9px 16px, transparent 16px 22px);
-    border-radius: 50%;
-    position: relative;
-  }
-  .google-logo::after {
-    content: "G";
-    position: absolute; inset: 0;
-    display: grid; place-items: center;
-    font-family: 'Poppins', sans-serif; font-weight: 700;
-    background: linear-gradient(90deg, #4285F4, #EA4335);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-size: 1.1rem;
-  }
-  .google-rating .num {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.6rem; font-weight: 700;
-    color: var(--ink); line-height: 1;
-  }
-  .google-rating .meta { font-size: 0.85rem; color: var(--ink-soft); }
-  .google-rating .stars { color: var(--star); font-size: 1.1875rem; }
-  .testi-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-bottom: 16px; }
-  .testi-platform {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--bg-card);
-    padding: 12px 18px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
-    font-size: 0.9rem;
-    color: var(--ink);
-  }
-  .testi-platform .plat-logo { width: 20px; height: 20px; display: grid; place-items: center; }
-  .testi-platform .plat-num { font-family: 'Poppins', sans-serif; font-weight: 700; color: var(--ink); }
-  .testi-platform .plat-stars { color: var(--star); letter-spacing: 0.05em; font-size: 0.9375rem; }
-  .testi-platform .plat-meta { color: var(--ink-soft); font-size: 0.82rem; }
-  .testi-summary {
-    text-align: center; font-size: 0.95rem; color: var(--ink-soft);
-    margin-bottom: 32px; padding: 14px 22px; background: var(--bg-card);
-    border-radius: var(--radius); border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm); max-width: 640px; margin-left: auto; margin-right: auto;
-  }
-  .testi-summary strong { color: var(--ink); }
-  .testi-cta-row { grid-column: 1 / -1; display: flex; justify-content: center; margin: 24px 0 8px; }
-  .testi-grid {
-    display: flex; gap: 14px;
-    padding: 4px 16px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y;
-    overscroll-behavior-x: contain;
-  }
-  .testi-grid::-webkit-scrollbar { display: none; }
-  .testi-card { display: flex; flex-direction: column; flex: 0 0 calc(100% - 48px); touch-action: pan-x pan-y; user-select: none; -webkit-user-drag: none; }
-  @media (min-width: 768px) {
-    .testi-grid { padding: 4px 20px; gap: 18px; }
-    .testi-card { flex: 0 0 calc(50% - 18px); }
-  }
-  @media (min-width: 1200px) {
-    .testi-grid { padding: 4px 24px; gap: 20px; }
-    .testi-card { flex: 0 0 calc(33.333% - 16px); }
-  }
-  .testi-card.honest { /* 4-Sterne = ehrliche Bewertung, ohne visuelle Hervorhebung */ }
-  .testi-card { padding: 18px 20px; }
-  /* Slider-Pfeil-Buttons */
-  .testi-nav { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-  .testi-nav button {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: var(--bg-card); border: 1.5px solid var(--line);
-    color: var(--link); cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-    transition: all .18s ease;
-  }
-  .testi-nav button:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); }
-  .testi-nav button:disabled { opacity: 0.35; cursor: not-allowed; }
-  .testi-nav button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .testi-nav button svg { width: 20px; height: 20px; }
-  @media (max-width: 720px) { .testi-nav { display: none; } }
-  .testi-card.testi-link { display: flex; flex-direction: column; color: inherit; text-decoration: none; transition: transform .18s, box-shadow .18s; cursor: pointer; }
-  .testi-card.testi-link:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(11,31,23,.25); text-decoration: none; color: inherit; }
-  .testi-card.testi-link::after { content: "↗"; position: absolute; top: 12px; right: 14px; font-size: 0.95rem; color: rgba(11,31,23,.4); }
-  .testi-card { position: relative; }
-  .testi-text { font-size: 0.92rem; line-height: 1.55; }
-  .testi-card {
-    background: var(--bg-card);
-    padding: 28px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    position: relative;
-    transition: transform .2s, box-shadow .2s, border-color .2s;
-  }
-  .testi-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px -16px rgba(11,31,23,.18);
-    border-color: rgba(63,191,181,.4);
-  }
-  .testi-card::before {
-    content: """";
-    position: absolute;
-    top: 8px; left: 18px;
-    font-family: 'Poppins', Georgia, serif;
-    font-size: 3rem; line-height: 1;
-    color: rgba(63,191,181,.18);
-    pointer-events: none;
-  }
-  .testi-stars { color: var(--star); margin-bottom: 8px; letter-spacing: 0.08em; font-size: 1.1875rem; line-height: 1; position: relative; z-index: 1; }
-  .testi-text {
-    font-size: 0.9375rem;
-    color: var(--ink);
-    margin-bottom: 14px;
-    line-height: 1.5;
-  }
-  .testi-author {
-    display: flex; align-items: center; gap: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-  }
-  .testi-avatar {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: white;
-    display: grid; place-items: center;
-    font-weight: 700; font-size: 0.82rem;
-  }
-  .testi-meta { font-size: 0.875rem; line-height: 1.35; }
-  .testi-meta strong { display: block; color: var(--ink); font-weight: 600; font-size: 0.92rem; }
-  .testi-meta span { color: var(--ink-soft); display: block; }
-  .testi-meta .verified {
-    color: var(--verified); font-weight: 600; font-size: 0.8125rem;
-    margin-top: 2px;
-  }
 
   /* ========== PRICING ========== */
   .pricing-grid {
@@ -1882,8 +1693,10 @@
             <span class="lbl">Jahre Berufserfahrung</span>
           </div>
           <div class="hero-meta-item">
-            <span class="num stars stars-partial" role="img" aria-label="Bewertung: 4,8 von 5 Sternen — Google-Bewertung unseres Betriebs"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span>
-            <span class="lbl">4,8 ★ Google-Bewertung</span>
+            <a class="hero-rating-link ext-2click" href="https://www.google.com/maps/place/Gartenpflege+Buzhala/@49.6907669,9.4647719,703m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47a2a95d9efbb1cf:0x4b520dcee937090!8m2!3d49.6907669!4d9.4647719!16s%2Fg%2F11h90k26bt#reviews" target="_blank" rel="noopener" data-service="googlemaps" data-href="https://www.google.com/maps/place/Gartenpflege+Buzhala/@49.6907669,9.4647719,703m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47a2a95d9efbb1cf:0x4b520dcee937090!8m2!3d49.6907669!4d9.4647719!16s%2Fg%2F11h90k26bt#reviews" aria-label="Bewertung 4,8 von 5 Sternen bei Google – Originalbewertungen ansehen">
+              <span class="num stars stars-partial" role="img" aria-label="4,8 von 5 Sternen"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span>
+              <span class="lbl">4,8 ★ Google-Bewertung <span class="ext-hint">Originale ansehen ↗</span></span>
+            </a>
           </div>
           <div class="hero-meta-item">
             <span class="num">✓</span>
@@ -2011,22 +1824,6 @@
     </div>
   </div>
 </section>
-
-<!-- ===== TESTIMONIALS ===== -->
-<section class="testimonials-section">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow"><span class="dot"></span> Kundenstimmen</span>
-      <h2>Was Kunden aus der Region sagen.</h2>
-    </div>
-    <div class="rating-box">
-      <div class="rating-num">4,8 <span class="stars stars-partial" role="img" aria-label="Bewertung: 4,8 von 5 Sternen — Google-Bewertung unseres Betriebs"><span class="stars-row" aria-hidden="true"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star part">★</span></span></span></div>
-      <p class="rating-text">Das ist unsere aktuelle Bewertung bei Google. Die Originaltexte aller Bewertungen — und ob der Wert noch aktuell ist — können Sie dort direkt nachsehen.</p>
-      <div class="testi-cta-row"><a href="https://www.google.com/maps/place/Gartenpflege+Buzhala/@49.6907669,9.4647719,703m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47a2a95d9efbb1cf:0x4b520dcee937090!8m2!3d49.6907669!4d9.4647719!16s%2Fg%2F11h90k26bt#reviews" target="_blank" rel="noopener" class="btn btn-secondary ext-2click" data-service="googlemaps" data-href="https://www.google.com/maps/place/Gartenpflege+Buzhala/@49.6907669,9.4647719,703m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47a2a95d9efbb1cf:0x4b520dcee937090!8m2!3d49.6907669!4d9.4647719!16s%2Fg%2F11h90k26bt#reviews">📍 Alle Bewertungen auf Google Maps ansehen →</a></div>
-    </div>
-  </div>
-</section>
-
 
 
 <!-- ===== EINSATZGEBIET ENTFERNT (war Sektion 6, jetzt via FAQ #02 abgedeckt) ===== -->
@@ -2648,7 +2445,7 @@
 <script src="assets/js/partials.js?v=6" defer></script>
 <script src="assets/js/click-stats.js?v=5" defer></script>
 <script src="assets/js/mobile-menu.js?v=1" defer></script>
-<script src="assets/js/ext-2click.js?v=1" defer></script>
+<script src="assets/js/ext-2click.js?v=2" defer></script>
 <script src="assets/js/cookie-banner.js?v=8" defer></script>
 </body>
 </html>

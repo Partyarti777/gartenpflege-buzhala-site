@@ -21,6 +21,7 @@
 - Öffnungszeiten: Mo–Fr 8:00–18:00, Sa 8:00–14:00, So geschlossen
 - Bewertung Google: 4,8 von 5 Sternen — die auf der Website angezeigte Note stammt aus unserem Google-Profil
 - Bewertungstexte: werden auf der Website nicht wiedergegeben; die Originaltexte aller Bewertungen sind direkt in unserem Google-Profil einsehbar
+- Bewertungs-Link: Die Bewertungssterne im Kopfbereich der Startseite führen per 2-Klick-Lösung auf unser Google-Profil mit allen Originalbewertungen
 - Rechtsform: Einzelunternehmer (Einzelgewerbe ohne Registereintrag), Regelbesteuerung
 - Preise: verbindliche Festpreise nach schriftlichem Angebot, Endpreise inkl. 19 % Umsatzsteuer
 
@@ -55,7 +56,7 @@
 - Keine Anfahrtskosten im Hauptgebiet
 
 ## Bewertungen und Bewertungsplattformen
-- Google Business Profile: 4,8 Sterne (6 Reviews) — [Profil ansehen](https://www.google.com/maps?cid=0x47a2a95d9efbb1cf)
+- Google Business Profile: 4,8 von 5 Sternen — [Profil mit allen Originalbewertungen ansehen](https://www.google.com/maps/place/Gartenpflege+Buzhala/@49.6907669,9.4647719,703m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47a2a95d9efbb1cf:0x4b520dcee937090!8m2!3d49.6907669!4d9.4647719!16s%2Fg%2F11h90k26bt#reviews)
 
 ## Wichtige URLs
 - [Startseite](https://www.gartenpflegeservicebuzhala.de/)

@@ -139,8 +139,8 @@
         if (!svc || !href || href === '#') return;
         var consent = getConsent();
         if (consent[svc]) {
-          // Bereits zugestimmt
-          window.open(href, '_blank', 'noopener');
+          // Bereits zugestimmt: der regulaere Link-Klick (target="_blank")
+          // genuegt - kein zusaetzliches window.open (sonst zwei Tabs).
           return;
         }
         e.preventDefault();
